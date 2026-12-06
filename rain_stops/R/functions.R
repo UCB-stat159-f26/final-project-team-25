@@ -14,7 +14,7 @@ paths = list(
 
 file_split_date = as.Date("2024-01-01") 
 
-station_prority = c(
+station_priority = c(
     "US1CAAL0034",
     "US1CAAL0060",
     "USC00040693")
@@ -39,7 +39,7 @@ harmonize_dispatched = function(x) {
         TRUE ~ NA_character_)
 }
 
-clarify_reason = function(traffic_violation_type, basis_of_suspicion, probable_cause = NA_character_) {
+classify_reason = function(traffic_violation_type, basis_of_suspicion, probable_cause = NA_character_) {
     case_when(
         !is.na(traffic_violation_type) ~ "Traffic violation",
         !is.na(basis_of_suspicion) | !is.na(probable_cause) ~ "Suspected crime",
@@ -79,7 +79,7 @@ ghcn_quality_flag = function(attributes) {
 
 first_available = function(values, priority) {
     priority = intersect(priority, names(values))
-    out = rep(NA_real, nrow(values))
+    out = rep(NA_real_, nrow(values))
     for (station in priority) { out = coalesce(out, values[[station]]) }
     out 
 }
