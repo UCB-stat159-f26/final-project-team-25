@@ -89,11 +89,11 @@ rain_intensity = function(rain_mm) {
         rain_mm,
         breaks = c(-Inf, 0, 2.5, 10, Inf),
         labels = c("Dry (0 mm)", "Light (up to 2.5 mm)", 
-                   "Moderate (2.5 to 10 mm)", "Heavy (over 10 mm)")
+                   "Moderate (2.5 to 10 mm)", "Heavy (over 10 mm)"),
         right = TRUE)
 }
 
-pct_change = function(estimate, std_error, level, 0.95) {
+pct_change = function(estimate, std_error, level = 0.95) {
     z = qnorm(1 - (1 - level) / 2)
     tibble(
         pct_change = 100 * (exp(estimate) - 1),
