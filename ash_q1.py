@@ -17,3 +17,15 @@ fig.colorbar(image, label="Calls")
 fig.tight_layout()
 fig.savefig("figures/q1_type_hour.png", dpi=200)
 print(table)
+
+top = calls[calls["Call_Type"].isin(table.index)]
+priority = pd.crosstab(top["Call_Type"], top["Priority"].fillna("Missing"),
+                       normalize="index").mul(100).round(1)
+priority.to_csv("figures/q1_type_priority.csv")
+ax = priority.plot.barh(stacked=True, figsize=(12, 6))
+ax.set_xlabel("Percent of calls")
+ax.set_title("Priority level by call type")
+ax.legend(title="Priority", bbox_to_anchor=(1, 1))
+plt.tight_layout()
+plt.savefig("figures/q1_type_priority.png", dpi=200)
+print(priority)

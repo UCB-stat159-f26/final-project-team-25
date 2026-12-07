@@ -1,0 +1,11 @@
+Call_Type,Level ,Level 0,Level 1,Level 1F,Level 2,Level 3,Level 4,Level 5,Level 6,Level 9
+CFS 1033A - Audible Alarm,0.0,0.0,5.2,0.0,0.0,94.7,0.0,0.0,0.0,0.0
+CFS 1042 - Welfare Check,0.0,0.0,0.1,0.0,99.8,0.0,0.0,0.0,0.0,0.0
+CFS 415 - Disturbance,0.0,0.0,0.0,0.0,89.7,0.0,10.3,0.0,0.0,0.0
+CFS 415E - Noise Disturbance,0.0,0.0,0.0,0.0,0.1,0.0,99.9,0.0,0.0,0.0
+CFS 484 - Theft,19.0,0.0,0.0,0.0,37.5,0.0,43.4,0.0,0.0,0.0
+CFS ADVICE - Advice,0.0,0.0,0.0,0.0,0.1,0.1,99.7,0.0,0.0,0.0
+CFS PRKVIO - Parking Violation,0.0,0.0,0.0,0.0,0.0,0.0,99.9,0.0,0.0,0.0
+CFS SEC - Security Check,0.0,0.0,0.0,0.0,0.0,0.5,99.4,0.0,0.0,0.0
+CFS T - Traffic Stop,0.0,100.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+CFS W911 - Wireless 911,0.0,0.0,0.1,0.0,99.9,0.0,0.0,0.0,0.0,0.0
