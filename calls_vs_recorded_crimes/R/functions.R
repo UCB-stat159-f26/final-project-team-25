@@ -108,3 +108,4 @@ link_arrests_to_calls <- function(arrests, calls) {
   }, out$call_category, out$charge_categories, USE.NAMES = FALSE)
   out
 }
+
