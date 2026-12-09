@@ -109,3 +109,26 @@ link_arrests_to_calls <- function(arrests, calls) {
   out
 }
 
+#' Bin time gaps between a call and its arrest.
+#'
+#' @param gap_minutes numeric vector (arrest time minus call time, in minutes).
+#' @return factor with levels "within 5 min", "5 min to 1 day", "1 to 7 days",
+#'   "over 7 days".
+gap_group <- function(gap_minutes) {
+  # Small negative gaps (a minute or so) are timestamp noise, so they join the first bin
+  cut(gap_minutes, c(-Inf, 5, 1440, 10080, Inf), right = TRUE,
+      labels = c("within 5 min", "5 min to 1 day", "1 to 7 days", "over 7 days"))
+}
+
+#' Share of arrests whose charges include the offense named by the call type.
+#'
+#' @param linked data.frame from link_arrests_to_calls().
+#' @return data.frame with call_category, n, n_matched and match_rate, for
+#'   offense-specific call types only.
+summarise_match <- function(linked) {
+  d <- linked[!is.na(linked$matched), ]
+  # Counting arrests (not cases) because each arrest has its own charges
+  res <- aggregate(matched ~ call_category, d, function(m) c(n = length(m), k = sum(m)))
+  data.frame(call_category = res$call_category, n = res$matched[, "n"],
+             n_matched = res$matched[, "k"], match_rate = res$matched[, "k"] / res$matched[, "n"])
+}
