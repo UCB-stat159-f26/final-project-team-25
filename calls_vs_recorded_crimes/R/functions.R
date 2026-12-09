@@ -54,3 +54,57 @@ categorize_call_type <- function(call_type) {
   )
   first_match(toupper(trimws(call_type)), rules, "not offense-specific")
 }
+
+#' Group arrest charges into the same categories as call types.
+#'
+#' @param descriptions character vector; each entry lists the charges for one
+#'   arrest separated by ";".
+#' @return character vector; each entry holds the categories present among that
+#'   arrest's charges, joined by "|" (an arrest can have several charges).
+categorize_charges <- function(descriptions) {
+  # Order matters: specific offenses come before broader ones
+  rules <- list(
+    robbery = "ROBBERY|CARJACK",
+    burglary = "BURGLARY|BREAKING AND ENTERING",
+    theft_fraud = "THEFT|LARCENY|SHOPLIFT|STOLEN|FALSE PRETENSES|FORGERY|FRAUD|EMBEZZL",
+    violence_weapons = "BATTERY|ASSAULT|ADW|CORPORAL INJURY|THREATEN|BRANDISH|WEAPON|FIREARM|KIDNAP|MOLEST|RAPE|SEXUAL|HOMICIDE|MURDER|CRUELTY",
+    drugs = "CONTROLLED SUBSTANCE|NARCOTIC|PARAPHERNALIA|DRUG|MARIJUANA",
+    traffic_dui = "DUI|UNDER THE INFLUENCE|DRIV|HIT.{0,3}RUN|RECKLESS|VEHICLE",
+    disorder_property = "DISORDERLY|TRESPASS|VANDAL|NOISE|LODGING|INTOXICAT|OBSTRUCT|RESIST|DISTURB|ARSON|DAMAGE",
+    warrant_court = "WARRANT|PROBATION|PAROLE|CONTEMPT|COURT|REARREST|REVOKE"
+  )
+  vapply(descriptions, function(d) {
+    if (is.na(d) || !nzchar(trimws(d))) return("other")
+    # Classify each charge separately, then keep the distinct categories
+    parts <- trimws(strsplit(d, ";")[[1]])
+    paste(sort(unique(first_match(toupper(parts), rules, "other"))), collapse = "|")
+  }, character(1), USE.NAMES = FALSE)
+}
+
+#' Link each arrest to the call that has the same case number.
+#'
+#' @param arrests data.frame from clean_arrests().
+#' @param calls raw calls-for-service data.frame (needs Incident_Number,
+#'   CreateDatetime, Call_Type, Source).
+#' @return data.frame with one row per arrest: call and charge categories,
+#'   call_time, gap_minutes (arrest minus call; positive = arrest later),
+#'   source_group, and `matched` (TRUE if the call's category appears among the
+#'   charges; NA when the call type names no offense).
+link_arrests_to_calls <- function(arrests, calls) {
+  # Calls whose number is blank cannot be linked; keep one row per incident number
+  calls <- calls[nzchar(calls$Incident_Number) & !duplicated(calls$Incident_Number), ]
+  calls$call_time <- as.POSIXct(calls$CreateDatetime, format = "%Y/%m/%d %H:%M:%S", tz = "UTC")
+  calls <- calls[c("Incident_Number", "call_time", "Call_Type", "Source")]
+  # Keep every arrest even if no call is found, so the match rate is not inflated
+  out <- merge(arrests, calls, by.x = "case_number", by.y = "Incident_Number", all.x = TRUE)
+  out$gap_minutes <- as.numeric(difftime(out$arrest_time, out$call_time, units = "mins"))
+  out$call_category <- categorize_call_type(out$Call_Type)
+  out$charge_categories <- categorize_charges(out$statute_description)
+  # Officer-initiated calls are created by police, so they are not independent reports
+  out$source_group <- ifelse(out$Source == "Officer Initiated", "officer initiated", "public report")
+  out$matched <- mapply(function(cat, charges) {
+    if (is.na(cat) || cat == "not offense-specific") return(NA)
+    cat %in% strsplit(charges, "\\|")[[1]]
+  }, out$call_category, out$charge_categories, USE.NAMES = FALSE)
+  out
+}
