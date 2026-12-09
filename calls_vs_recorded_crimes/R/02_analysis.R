@@ -26,3 +26,16 @@ p1 <- ggplot(heat, aes(charge, call_category, fill = Freq)) +
   theme(axis.text.x = element_text(angle = 30, hjust = 1))
 ggsave("outputs/call_vs_charge_heatmap.png", p1, width = 8, height = 4)
 #This distribution can inform us about the relationship between the nature of the call and the resulting charges.
+
+# 2. How often does the call category appear among the charges?
+# Now, we can calculate the match rates for each call category, which tells us the proportion of arrests where the charge categories include the call category. 
+# This can help us understand how well the call categorization aligns with the actual charges filed.
+rates <- summarise_match(linked) # calculates match rates for each call category
+write.csv(rates, "outputs/match_rates.csv", row.names = FALSE)
+p2 <- ggplot(rates, aes(reorder(call_category, match_rate), match_rate)) +
+  geom_col(fill = "steelblue") + geom_text(aes(label = paste0("n=", n)), hjust = -0.1) +
+  coord_flip() + scale_y_continuous(limits = c(0, 1.1), labels = scales::percent) +
+  labs(x = NULL, y = "Arrests whose charges include the call's offense")
+ggsave("outputs/match_rate_by_call_type.png", p2, width = 7, height = 4)
+# This visualization concludes that certain call types have higher match rates, indicating that the charges filed are more likely to reflect the nature of the call. 
+# For example, calls categorized as "robbery" may have a high match rate with robbery charges, while calls categorized as "disorder_property" may have a lower match rate with corresponding charges.
