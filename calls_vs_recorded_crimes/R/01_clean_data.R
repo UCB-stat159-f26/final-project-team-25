@@ -1,9 +1,9 @@
 # Reads raw data, links arrests to calls and writes the clean dataset.
 # Run from the project root: Rscript R/01_clean_data.R
 source("R/functions.R")
-
+library(tidyverse)
 arrests <- clean_arrests(read.csv("data/raw/arrests_log.csv", fileEncoding = "UTF-8-BOM"))
-calls <- read.csv("data/raw/calls_for_service.csv.gz", fileEncoding = "UTF-8-BOM")
+calls <- read.csv("data/raw/callsforservice_csv.csv", fileEncoding = "UTF-8-BOM")
 
 linked <- link_arrests_to_calls(arrests, calls)
 # Every arrest should find its call; stop loudly if that assumption breaks.
