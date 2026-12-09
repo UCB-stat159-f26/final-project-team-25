@@ -39,3 +39,13 @@ p2 <- ggplot(rates, aes(reorder(call_category, match_rate), match_rate)) +
 ggsave("outputs/match_rate_by_call_type.png", p2, width = 7, height = 4)
 # This visualization concludes that certain call types have higher match rates, indicating that the charges filed are more likely to reflect the nature of the call. 
 # For example, calls categorized as "robbery" may have a high match rate with robbery charges, while calls categorized as "disorder_property" may have a lower match rate with corresponding charges.
+
+# 3. How close in time are the call and the arrest?
+# Lastly, we can examine the time gaps between the call and the arrest. 
+# This can help us understand how quickly arrests are made following calls for service, and whether there are differences based on the source of the call (public report vs officer initiated).
+gaps <- as.data.frame(table(gap_group = linked$gap_group, source = linked$source_group))
+write.csv(gaps, "outputs/time_gaps.csv", row.names = FALSE)
+p3 <- ggplot(gaps, aes(gap_group, Freq, fill = source)) + geom_col(position = "dodge") +
+  labs(x = "Arrest time minus call time", y = "Arrests", fill = "Call source")
+ggsave("outputs/time_gap.png", p3, width = 7, height = 4)
+# As we can see, arrests initiated by officers tend to happen more quickly than those initiated by public reports, which is expected since officers are already on the scene and can make arrests immediately.
