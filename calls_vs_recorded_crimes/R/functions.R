@@ -13,3 +13,44 @@ first_match <- function(x, rules, default) {
   }
   out
 }
+
+#' Clean the raw arrests log.
+#'
+#' @param raw data.frame read from the arrests CSV (extra columns are ignored,
+#'   so personal identifiers can never leak into the cleaned data).
+#' @return data.frame with case_number, arrest_number, arrest_type, arrest_time
+#'   (POSIXct, UTC), statute and statute_description.
+clean_arrests <- function(raw) {
+  # The first column name can carry a byte-order mark depending on how it was read
+  names(raw) <- sub("^.*Statute$", "Statute", names(raw))
+  data.frame(
+    case_number = trimws(raw$Case_Number),
+    arrest_number = raw$Arrest_Number,
+    arrest_type = raw$Arrest_Type,
+    # Timestamps are stored in UTC; keep them that way so differences are exact
+    arrest_time = as.POSIXct(raw$Date_and_Time, format = "%Y/%m/%d %H:%M:%S", tz = "UTC"),
+    statute = raw$Statute,
+    statute_description = raw$Statute_Description,
+    stringsAsFactors = FALSE
+  )
+}
+
+#' Group call types into broad offense categories.
+#'
+#' @param call_type character vector such as "CFS 484 - Theft".
+#' @return character vector of categories. Calls that do not name an offense
+#'   (security checks, welfare checks, traffic stops...) get "not offense-specific".
+categorize_call_type <- function(call_type) {
+  # Call types start with a penal/vehicle code or a short label, so match on that token
+  rules <- list(
+    robbery = "^CFS (211|212 5|215) - ",
+    burglary = "^CFS 459A? - ",
+    theft_fraud = "^CFS (484|484C|487|530 5|10851|10855|470|496|537|4390) - ",
+    violence_weapons = "^CFS (242|243|243E1|244|245|273 5|417|GUN|220|261|288|207|246|1071|HATE) - ",
+    drugs = "^CFS DRUGS - ",
+    traffic_dui = "^CFS (23152|23103|23109|23110|20001|20002|VCVIO) - ",
+    disorder_property = "^CFS (415|415E|415F|602L|594|647F|647J|647AB|148|DAMAGE|ILLDMP|451|314|653M|597|10852|BMCVIO|PCVIO) - ",
+    warrant_court = "^CFS (WARARR|CRTVIO|CRTRPT|TROV|SEARCH) - "
+  )
+  first_match(toupper(trimws(call_type)), rules, "not offense-specific")
+}
