@@ -1,0 +1,25 @@
+---
+title: "Authors' Contributions and Personal Reflections"
+author: "Team 25"
+format: html
+---
+
+# Contributions
+
+### Alexa Munoz
+
+### Ash
+
+### Aarya
+
+### Montserrat Ibarra
+
+# Personal Reflections
+
+### Alexa Munoz
+
+### Ash
+
+## Aarya
+
+### Montserrat Ibarra
