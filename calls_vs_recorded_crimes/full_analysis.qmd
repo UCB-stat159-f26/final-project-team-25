@@ -1,0 +1,21 @@
+---
+title: "Detailed Analysis of Calls vs Recorded Crimes (Arrests)"
+author: "Montserrat Ibarra"
+format: html
+---
+
+# Research Question: How well do well do call types match recorded crimes?
+
+My research question began quite broad. I wanted to explore the correlation between recored crimes and calls to the police, and if there was one, I wanted to see how strong it was. Furthermore, I wanted to explore any patterns in the data that could help us understand the relationship between the two.
+
+A correlation between the two would suggest that the calls to the police are a good indicator of the types of crimes that are being committed in the area. This could be useful for law enforcement agencies to allocate resources more effectively and for community members to be more aware of the types of crimes that are occurring in their neighborhoods. Moreover, analyzing time gaps between a call and a recorded crime could provide insights into the responsiveness of law enforcement and the effectiveness of their interventions. 
+
+## Defining "well" and "matching"
+
+For the purpose of this analysis, "matching" refers to the alignment between the type of call received and the type of crime recorded in the arrest report. This includes both the category of the call (e.g., "robbery", "burglary") and the category of the charge (e.g., "robbery", "burglary"). Now, how "well" the calls match the recorded crimes can be defined in terms of accuracy, precision, and recall. 
+
+These definitions will help us quantify the degree of matching between calls and recorded crimes, allowing for a more objective assessment of the relationship between the two datasets.
+
+# 1. Data Preparation
+
+
