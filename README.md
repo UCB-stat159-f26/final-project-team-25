@@ -27,8 +27,8 @@ We use public data from the Berkeley Police Department to answer two questions:
     these two notebooks do not use
   - ash_utils.py: documented functions used by the analysis
   - test_ash_utils.py: tests for the functions
-  - ash_q1.ipynb: Question 1 (source: ash_q1.py)
-  - ash_q2b.ipynb: Question 2 (source: ash_q2b.py)
+  - ash_q1.ipynb: Question 1
+  - ash_q2b.ipynb: Question 2
 - outputs/: saved figures and summary tables
 
 ## Prerequisites
