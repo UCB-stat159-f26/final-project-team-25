@@ -39,7 +39,7 @@ Install Python 3, then the packages:
 
 ## How to run
 
-Run these from the project folder.
+Run these from the calls_and_use_of_force folder.
 
     python code/download_data.py
     cd code
