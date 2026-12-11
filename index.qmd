@@ -11,10 +11,9 @@ jupyter:
       format_version: '1.0'
       jupytext_version: 1.19.5
   kernelspec:
-    display_name: Alexa Env
-    language: python
-    name: alexa-env
-    path: /home/jovyan/.local/share/jupyter/kernels/alexa-env
+    display_name: R
+    language: R
+    name: ir
 ---
 
 ## About Our Project
@@ -68,9 +67,9 @@ an arrest.
 
 ### Aarya
 
-University of California, Berkeley
+Senior Undergraduate @ UC Berkeley
 
-<!-- Add biography -->
+Majors: Statistics and Cognitive Science
 
 :::
 
@@ -102,4 +101,3 @@ reproducibility.
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-25/main)
 
 [GitHub Repository](https://github.com/UCB-stat159-f26/final-project-team-25)
-
