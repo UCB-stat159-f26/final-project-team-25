@@ -1,4 +1,4 @@
-.PHONY: env all alexa ash monste aarya
+.PHONY: env all alexa ash montse aarya
 
 .DEFAULT_GOAL := all
 
@@ -8,7 +8,7 @@ env:
 	conda env update -n $(ENV_NAME) -f environment.yml --prune
 
 # Run all analyses
-all: alexa ash monste
+all: alexa ash montse aarya
 
 # Weekend and nighttime analysis
 alexa:
@@ -21,8 +21,9 @@ ash:
 	cd calls_and_use_of_force/code && conda run -n $(ENV_NAME) python -m nbconvert --to notebook --execute --inplace ash_q2b.ipynb
 
 # Calls versus recorded crimes analysis
-monste:
+montse:
 	conda run -n $(ENV_NAME) make -C calls_vs_recorded_crimes all
 
-#Missing aarya
-#aarya:
+# Rain and police stops analysis
+aarya:
+	conda run -n $(ENV_NAME) make -C rain_stops all

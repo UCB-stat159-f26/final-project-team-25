@@ -1,4 +1,6 @@
 ---
+title: Exploratory Analysis of Berkeley Police Department Transparency Data
+authors: Team 25
 jupyter:
   jupytext:
     text_representation:
@@ -7,8 +9,278 @@ jupyter:
       format_version: '1.0'
       jupytext_version: 1.19.5
   kernelspec:
-    display_name: Alexa Env
-    language: python
-    name: alexa-env
+    display_name: R
+    language: R
+    name: ir
 ---
+
+# Introduction
+
+This project explores public safety and police activity in Berkeley
+using publicly available data from the Berkeley Police Department
+Transparency Hub. Our goal is to identify patterns in public safety
+incidents and better understand the relationships between different
+types of police activity.
+
+# Data Sources
+
+The datasets used in this project were obtained from the
+[Berkeley Police Department Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/).
+
+# Results
+
+# Alexa Munoz
+
+### Research Question
+
+Do weekends and nighttime hours have higher rates of collisions,
+arrests, and police calls?
+
+### Process
+
+After removing records with missing timestamps, I calculated the
+average number of events per weekday and weekend day, accounting
+for the different numbers of days. Daytime was defined as 6 AM
+to 6 PM, and nighttime as 6 PM to 6 AM. 
+
+### Weekday vs. Weekend
+
+![Average events per weekday and weekend day](weekend_nighttime_analysis/images/weekday_vs_weekend.png)
+
+The results show that all three types of events occurred more
+frequently on weekdays than weekends. Arrests showed the largest
+relative decrease on weekends, at approximately 34%.
+
+### Daytime vs. Nighttime
+
+![Average events per daytime and nighttime period](weekend_nighttime_analysis/images/daytime_vs_nighttime.png)
+
+Collisions, arrests, and police calls also occurred more frequently
+during daytime hours. Collisions showed the largest relative
+decrease, with approximately 54% fewer collisions at night.
+
+### Thoughts 
+
+Opposite to my initial expectation, weekdays and daytime hours
+had higher average event counts across all three datasets.
+However, the arrest dataset covers a much shorter time period.
+Traffic volume and population activity were also not considered,
+so the results reflect event frequency rather than individual risk.
+
+[View the full analysis](weekend_nighttime_analysis/notebooks/weekend_nighttime_analysis.ipynb)
+
+# Ash Htet
+
+### Research Questions
+
+1. When do people call the police in Berkeley, and how urgent are the calls?
+2. How often does a use of force incident end in an arrest, and does this
+   depend on the reason force was used?
+
+### Process
+
+I used the Calls for Service data (362,868 calls) and the Use of Force data
+(9,959 rows, 1,974 incidents, March 2021 to current). The analysis downloads
+both datasets directly from the Transparency Hub.
+
+For Question 1, I converted call times to Berkeley local time, counted calls
+by type and hour for the ten most common call types, and compared priority
+levels across call types. For Question 2, I counted each incident once and
+marked it as an arrest if any subject in it was arrested. I used the first
+reason for force listed for each incident and dropped reasons with fewer
+than 20 incidents.
+
+I planned to compare arrest rates by how a call came in, but no Use of Force
+incident matched a call by incident number. I therefore changed the question
+to compare arrest rates by the reason force was used.
+
+### Calls by Type and Hour
+
+![Calls by type and hour](calls_and_use_of_force/outputs/q1_type_hour.png)
+
+Different calls peak at very different times. Noise disturbances happen
+mostly late at night, security checks peak around noon, and theft calls are
+mostly during the day.
+
+### Priority Level by Call Type
+
+![Priority level by call type](calls_and_use_of_force/outputs/q1_type_priority.png)
+
+Priority level mostly depends on the type of call. Parking, noise, advice and
+security check calls are almost all Level 4, while welfare checks and
+wireless 911 calls are almost all Level 2. Theft calls are split across
+levels.
+
+### Arrests After Use of Force
+
+![Arrest rate by reason for force](calls_and_use_of_force/outputs/q2_by_reason.png)
+
+Overall, 62.4% of use of force incidents ended in an arrest. The rate was
+81.4% when force was used to make an arrest, but only 7.5% for 5150 mental
+health detentions.
+
+### Testing
+
+I wrote five documented functions in `ash_utils.py` and four tests in
+`test_ash_utils.py` (all passing). They cover the local-time conversion, the
+call counts by type and hour, the arrest flag, the comparison by call source,
+and the arrest percentage by group.
+
+### Thoughts
+
+The data has no incident number shared between calls and use of force, so I
+could not link an incident to the call that started it. An incident counts as
+an arrest when any subject was arrested, and priority levels come from the
+department's own coding. These results show association, not cause.
+
+[View the call analysis](calls_and_use_of_force/code/ash_q1.ipynb) |
+[View the use of force analysis](calls_and_use_of_force/code/ash_q2b.ipynb)
+
+
+# Aarya
+
+### Research Question
+
+Do police stop fewer people when it rains, and what kinds of
+stops disappear?
+
+### Process
+
+I combined the two BPD stop files into 28,204 stops from October
+2020 to May 2026 and matched each day to rainfall from a Berkeley
+rain gauge, counting a day as rainy when at least 1 mm fell. Daily
+stop counts were compared between rainy days and dry days in the
+same month and on the same weekday, with standard errors clustered
+by week since storms often last several days.
+
+### Rainy vs. Dry Days
+
+![Change in daily stops by rain intensity](rain_stops/figures/graph_intensity.png)
+
+Rainy days had about 14.5% fewer stops than comparable dry days.
+The drop grew with the amount of rain, from about 6% for light
+rain to about 21% for heavy rain over 10 mm, and rain on the
+following day had no effect.
+
+### Which Stops Disappear
+
+![Change in daily stops of each kind on rainy days](rain_stops/figures/graph_by_category.png)
+
+Nearly all of the missing stops were traffic stops. Vehicle stops
+fell about 21% while pedestrian stops barely changed, and stops
+ending in a citation fell about 29% while stops ending in an
+arrest did not change.
+
+### Thoughts
+
+As I expected, police made fewer stops when it rained, but the
+drop came almost entirely from routine traffic enforcement, while
+stops tied to crimes and calls for help stayed in place. Traffic
+volume was not measured, so the results cannot separate less
+enforcement from fewer people driving and biking in the rain.
+
+[View the full analysis](rain_stops/report/rain_stops_analysis.qmd)
+
+# Montserrat Ibarra
+
+### Research Question
+
+How well do calls for service types match recorded crimes?
+
+By "match," I mean that a call for service of a certain type is 
+followed by an arrest of a certain type. For example, if a call for 
+service is made for a theft, and then an arrest is made for theft, 
+that would be considered a match. 
+
+I hope this analysis will help us understand how well the Berkeley 
+Police Department is responding to calls for service, and whether 
+there are any gaps in the system.
+
+### Process
+
+1. Functions: I began my anylisis by creating all the functions and 
+helper functions that I would need to clean and analyze the data. I 
+created functions to clean the data, link the two datasets, 
+categorize calls and arrests, and find the time gaps between calls 
+and arrests. I also created helper functions to make the analysis 
+easier. All of these functions are located in 
+`calls_vs_recorded_crimes/R/functions.R`.
+
+2. Data: I used two datasets from the Berkeley Police Transparency 
+Hub: Calls for Service and Arrests. I cleaned and merged the 
+datasets to make the data available for analysis using functions 
+that I created (see `calls_vs_recorded_crimes/R/01_clean_data.R`). 
+These data sets were linked using the incident number, and I 
+categorized the calls and arrests into different categories.
+
+2. Analysis: I then used the functions I created to analyze the 
+data and answer my research question. I looked at the correlation 
+between calls for service and recorded crimes, as well as the time 
+gaps between calls and arrests. (see `calls_vs_recorded_crimes/R/02_analyze_data.R`).
+
+### Charge and Crime Categories
+
+I began by observing the counts of arrests per combination of call 
+and crime categories. I created a heatmap to visualize the number 
+of arrests and it shows that there are some combinations that have 
+a high number of arrests, while others have very few or none at all.
+
+![Heatmap of arrests by call and crime categories](calls_vs_recorded_crimes/outputs/call_vs_charge_heatmap.png) 
+
+This result shows that the call and arrest category of *Theft 
+Fraud* has the highest number of arrests. There are a few 
+combinations that have no arrests, such as *Traffic_Dui* 
+*Warrant_Court* calls. This could be due to the fact that those 
+calls for service do not result in an arrest, or that some arrests
+are not related to a call for service.
+
+### Match Rate Between Calls and Arrests
+
+Then, I wanted to see how well the calls for service types match 
+the recorded crimes. I created a column chart to visualize the 
+match rate between arrests that included the call's offense. The 
+match rate is calculated by dividing the number of arrests that 
+included the call's offense by the total number of calls for that 
+type. 
+
+![Column chart of match rate between calls and arrests](calls_vs_recorded_crimes/outputs/match_rate_by_call_type.png)
+
+The results show that the match rate varies greatly between arrest 
+types. The arrest type of *Warrant_Court* has the highest match 
+rate, while the arrest type of *Traffic_Dui* has the lowest match 
+rate. This could be due to discrepancies in the categorization of 
+the calls and arrests.
+
+### Time Gaps Between Calls and Arrests
+
+I also analyzed the time gaps between calls for service and 
+arrests. I separated the calls by source, meaning that the they're 
+separated by whether they were made by a citizen or officer.
+
+![Bar chart of time gaps between calls and arrests](calls_vs_recorded_crimes/outputs/time_gap.png)
+
+As we can see, the time gaps between calls and arrests vary greatly 
+between call sources. The time gaps for officer calls are much shorter, and responded whithin 5 minutes of the call being made, 
+than those for citizen calls. This makes sense since an officer is 
+already at the location of the incident. We can also see that some 
+arrests can take more thank a week after the call for service was 
+made. This can be due to the fact that some arrests are made after 
+an investigation, and it depends on the type of call and the 
+severity of the incident.
+
+### Thoughts
+
+As I explored my research question, I wanted to understand how well 
+the Berkeley Police Department is responding to calls for service, 
+and whether there are any gaps in the system. I found that there 
+are some combinations of call and arrest categories that have a 
+high number of arrests, while others have very few or none at all. 
+I also found that the match rate between calls and arrests varies 
+greatly between arrest types, and that the time gaps between calls 
+and arrests vary greatly between call sources. Overall, I learned a 
+lot about analyzing data independently, and I hope that my analysis 
+will help us understand how well the Berkeley Police Department is 
+responding to calls for service. This can also be an incentive to 
+understand the categories of calls and arrests, and how they can be 
+improved to better match each other.
 
