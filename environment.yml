@@ -20,6 +20,7 @@ dependencies:
   - r-tidyverse
   - r-testthat
   - r-irkernel
+  - r-sandwich
 
   #tools
   - make
