@@ -9,9 +9,9 @@ jupyter:
       format_version: '1.0'
       jupytext_version: 1.19.5
   kernelspec:
-    display_name: Alexa Env
-    language: python
-    name: alexa-env
+    display_name: R
+    language: R
+    name: ir
 ---
 
 # Introduction
@@ -137,9 +137,49 @@ department's own coding. These results show association, not cause.
 [View the use of force analysis](calls_and_use_of_force/code/ash_q2b.ipynb)
 
 
-## Aarya
+# Aarya
 
-missing
+### Research Question
+
+Do police stop fewer people when it rains, and what kinds of
+stops disappear?
+
+### Process
+
+I combined the two BPD stop files into 28,204 stops from October
+2020 to May 2026 and matched each day to rainfall from a Berkeley
+rain gauge, counting a day as rainy when at least 1 mm fell. Daily
+stop counts were compared between rainy days and dry days in the
+same month and on the same weekday, with standard errors clustered
+by week since storms often last several days.
+
+### Rainy vs. Dry Days
+
+![Change in daily stops by rain intensity](rain_stops/figures/graph_intensity.png)
+
+Rainy days had about 14.5% fewer stops than comparable dry days.
+The drop grew with the amount of rain, from about 6% for light
+rain to about 21% for heavy rain over 10 mm, and rain on the
+following day had no effect.
+
+### Which Stops Disappear
+
+![Change in daily stops of each kind on rainy days](rain_stops/figures/graph_by_category.png)
+
+Nearly all of the missing stops were traffic stops. Vehicle stops
+fell about 21% while pedestrian stops barely changed, and stops
+ending in a citation fell about 29% while stops ending in an
+arrest did not change.
+
+### Thoughts
+
+As I expected, police made fewer stops when it rained, but the
+drop came almost entirely from routine traffic enforcement, while
+stops tied to crimes and calls for help stayed in place. Traffic
+volume was not measured, so the results cannot separate less
+enforcement from fewer people driving and biking in the rain.
+
+[View the full analysis](rain_stops/report/rain_stops_analysis.qmd)
 
 # Montserrat Ibarra
 
@@ -147,4 +187,3 @@ missing
 
 # Overall Conclusion
 missing
-

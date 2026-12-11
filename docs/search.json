@@ -234,5 +234,68 @@
     "title": "Question 1: When do people call, and how urgent are the calls?",
     "section": "Conclusion and limits",
     "text": "Conclusion and limits\nThe time of day matters a lot for which calls come in, while priority depends mainly on the type of call. Priority levels come from the department’s own coding and the data does not define them, so we do not rank how serious each level is. These counts are calls, not confirmed crimes."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html",
+    "href": "rain_stops/report/rain_stops_analysis.html",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "",
+    "text": "Code\nlibrary(readr)\nlibrary(dplyr)\nlibrary(knitr)\n\nread_result = function(file) {\n    read_csv(file.path(\"..\", \"results\", file), show_col_types = FALSE)\n}\n\nsummary_stats = read_result(\"summary_stats.csv\")\nmain_effect = read_result(\"main_effect.csv\")\ntiming = read_result(\"timing_check.csv\")\nintensity = read_result(\"intensity.csv\")\nby_category = read_result(\"by_category.csv\")\ndifferences = read_result(\"category_differences.csv\")\nrobustness = read_result(\"robustness.csv\")\nagreement = read_result(\"station_agreement.csv\")\n\n# Size of a percent change, rounded, without the minus sign\nfmt = function(x) sprintf(\"%.1f\", abs(x))\n\n# Percent change of one kind of stop\ncat_pct = function(dim, cat) {\n    by_category %&gt;%\n      filter(\n        dimension == dim,\n        category == cat) %&gt;%\n      pull(pct_change)\n}\n\n# Table of percent changes with 95% confidence intervals\npct_table = function(df, label_col, label_name) {\n    out = df %&gt;%\n      transmute(\n        label = .data[[label_col]],\n        change = round(pct_change, 1),\n        ci = paste0(round(ci_low, 1), \" to \", round(ci_high, 1)),\n        p = signif(p_value, 2))\n    kable(\n        out,\n        col.names = c(label_name, \"Change in stops (%)\", \"95% CI\", \"p-value\"))\n}"
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#research-question",
+    "href": "rain_stops/report/rain_stops_analysis.html#research-question",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Research Question",
+    "text": "Research Question\nDo police stop fewer people when it rains, and what kinds of stops disappear?\nI decided to explore this question because rain changes how many people are outside and how they travel, and it may also change how willing officers are to start an encounter on the street. Knowing which stops disappear on rainy days shows which parts of police activity depend on conditions and which stay steady no matter the weather."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#data-sources",
+    "href": "rain_stops/report/rain_stops_analysis.html#data-sources",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Data Sources",
+    "text": "Data Sources\nBPD Stop Data, published in two files, one covering October 2020 through December 2023 and one covering January 2024 onward.\nNOAA daily rainfall from three Berkeley weather stations, used as supporting data to label each day as rainy or dry."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#data-cleaning",
+    "href": "rain_stops/report/rain_stops_analysis.html#data-cleaning",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Data Cleaning",
+    "text": "Data Cleaning\nEach row of the raw stop files is one person, so stops involving several people were collapsed to one row per stop. The two files describe the same fields with slightly different wording, so stop types, call-for-service flags, and results were mapped to shared labels. The newer file has no primary reason for the stop, so the reason was rebuilt from which follow-up questions the officer answered, a rule that reproduces the published reason for every stop in the older file.\nRain comes from the volunteer gauge BERKELEY 1.1 NE, which reported every day of the study period. A second Berkeley gauge agreed with it closely, with a correlation of 0.93 and the same rainy or dry call on 98% of days. Gauges are read around 7 am and NOAA files each reading under that morning, so each stop date was matched to the next morning’s reading. A day counts as rainy when at least 1 mm fell.\nThe cleaning code is in the scripts/cleaning folder and scripts/build_daily.R, and the shared functions are tested in the tests folder.\n\n\nCode\nsummary_stats %&gt;%\n  mutate(across(starts_with(\"mean\"), ~ round(.x, 2))) %&gt;%\n  kable(col.names = c(\"Period\", \"Days\", \"Rainy days\", \"Stops\", \"Mean stops per dry day\", \"Mean stops per rainy day\"))\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeriod\nDays\nRainy days\nStops\nMean stops per dry day\nMean stops per rainy day\n\n\n\n\n2020-2023\n1187\n149\n17554\n15.25\n11.56\n\n\n2024-2026\n877\n135\n10650\n12.33\n11.10\n\n\nAll\n2064\n284\n28204\n14.04\n11.34\n\n\n\n\n\n\n\n\nMonthly stops and rain\n\n\nBerkeley’s rain comes in winter storms, so rainy days were compared with dry days in the same month and on the same weekday rather than with the whole year."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#rainy-vs.-dry-days",
+    "href": "rain_stops/report/rain_stops_analysis.html#rainy-vs.-dry-days",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Rainy vs. Dry Days",
+    "text": "Rainy vs. Dry Days\nDaily stop counts were modeled with Poisson regression, with fixed effects for each calendar month and each day of the week. Storms often last several days, so standard errors were clustered by week. The functions that fit the models are in R/model_helpers.R.\nRainy days had 14.5% fewer stops than comparable dry days, with a 95% confidence interval from 8.2% to 20.4% fewer.\n\nRain Intensity\n\n\nCode\npct_table(intensity, \"intensity\", \"Rain compared with dry days\")\n\n\n\n\n\n\n\n\n\n\n\nRain compared with dry days\nChange in stops (%)\n95% CI\np-value\n\n\n\n\nLight (up to 2.5 mm)\n-5.8\n-14.4 to 3.7\n2.2e-01\n\n\nModerate (2.5 to 10 mm)\n-15.5\n-23.3 to -7\n6.0e-04\n\n\nHeavy (over 10 mm)\n-20.5\n-28.7 to -11.4\n3.4e-05\n\n\n\n\n\n\n\n\nChange in daily stops by rain intensity\n\n\nThe drop grows with the amount of rain. Light rain makes little measurable difference, while heavy rain over 10 mm cuts stops by about 20.5%.\n\n\nTiming Check\n\n\nCode\npct_table(timing, \"window\", \"When the rain fell\")\n\n\n\n\n\nWhen the rain fell\nChange in stops (%)\n95% CI\np-value\n\n\n\n\nTwo days before\n-6.2\n-12.6 to 0.7\n7.9e-02\n\n\nDay before\n-11.5\n-17.9 to -4.6\n1.4e-03\n\n\nSame day (main)\n-14.5\n-20.4 to -8.2\n1.6e-05\n\n\nDay after (placebo)\n-2.8\n-9.7 to 4.5\n4.4e-01\n\n\n\n\n\n\n\n\nTiming check\n\n\nRain on the stop day has the largest effect and rain on the following day, which cannot affect stops that already happened, has none. This supports matching each stop to the next morning’s gauge reading."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#which-stops-disappear",
+    "href": "rain_stops/report/rain_stops_analysis.html#which-stops-disappear",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Which Stops Disappear",
+    "text": "Which Stops Disappear\nThe same model was fit separately to each kind of stop.\n\n\nCode\nby_category %&gt;%\n  filter(dimension %in% c(\"type\", \"reason\", \"dispatched\", \"result\")) %&gt;%\n  mutate(category = paste0(category, \" (n = \", format(total_stops, big.mark = \",\"), \")\")) %&gt;%\n  pct_table(\"category\", \"Kind of stop\")\n\n\n\n\n\n\n\n\n\n\n\nKind of stop\nChange in stops (%)\n95% CI\np-value\n\n\n\n\nDispatched (call for service) (n = 8,603)\n-2.2\n-9.7 to 5.9\n5.8e-01\n\n\nSelf-initiated (n = 19,601)\n-19.7\n-26.8 to -11.9\n3.2e-06\n\n\nOther (warrant, probation, consent, truancy) (n = 1,450)\n10.4\n-6.6 to 30.5\n2.5e-01\n\n\nSuspected crime (n = 9,058)\n-1.3\n-8.5 to 6.5\n7.3e-01\n\n\nTraffic violation (n = 17,696)\n-22.6\n-30 to -14.4\n6.0e-07\n\n\nArrest or cite and release (n = 5,270)\n2.0\n-8.7 to 13.9\n7.3e-01\n\n\nCitation (n = 8,818)\n-29.2\n-40.2 to -16.2\n6.0e-05\n\n\nNo action or other (n = 4,298)\n-5.9\n-15.5 to 4.8\n2.7e-01\n\n\nWarning (n = 9,818)\n-13.3\n-21.2 to -4.7\n3.2e-03\n\n\nBicycle (n = 472)\n-7.9\n-38.4 to 37.7\n6.9e-01\n\n\nPedestrian (n = 9,456)\n-0.6\n-7.7 to 7\n8.7e-01\n\n\nVehicle (n = 18,276)\n-21.4\n-28.7 to -13.3\n1.5e-06\n\n\n\n\n\n\n\n\nChange in daily stops of each kind on rainy days\n\n\nNearly all of the missing stops are traffic stops. Vehicle stops fall 21.4% while pedestrian stops change by only 0.6%, and traffic violation stops fall 22.6% while stops for a suspected crime change by only 1.3%. Stops ending in a citation fall 29.2%, while stops ending in an arrest do not change.\nTo test whether these gaps are real, pairs of stop types were modeled together, with every term interacted with the stop type.\n\n\nCode\ndifferences %&gt;%\n  rename(pct_change = difference_in_rain_effect_pct) %&gt;%\n  pct_table(\"comparison\", \"Comparison\")\n\n\n\n\n\n\n\n\n\n\n\nComparison\nChange in stops (%)\n95% CI\np-value\n\n\n\n\nVehicle vs Pedestrian\n-20.9\n-29.5 to -11.2\n6.6e-05\n\n\nTraffic violation vs Suspected crime\n-21.6\n-30.3 to -11.8\n4.9e-05\n\n\nSelf-initiated vs Dispatched (call for service)\n-17.8\n-26.5 to -8.2\n5.0e-04\n\n\n\n\n\nRain cuts vehicle, traffic violation, and self-initiated stops by significantly more than pedestrian, suspected crime, and dispatched stops."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#robustness-checks",
+    "href": "rain_stops/report/rain_stops_analysis.html#robustness-checks",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Robustness Checks",
+    "text": "Robustness Checks\n\n\nCode\npct_table(robustness, \"check\", \"Check\")\n\n\n\n\n\n\n\n\n\n\n\nCheck\nChange in stops (%)\n95% CI\np-value\n\n\n\n\nMain: rain of 1 mm or more\n-14.5\n-20.4 to -8.2\n1.6e-05\n\n\nAny measurable rain (over 0 mm)\n-13.4\n-19 to -7.4\n2.5e-05\n\n\nRain of 5 mm or more\n-18.8\n-26.2 to -10.7\n1.7e-05\n\n\nDays with temperature data, no temperature control\n-15.6\n-23.1 to -7.5\n3.1e-04\n\n\nDays with temperature data, controlling for high temperature\n-15.0\n-22.9 to -6.3\n1.1e-03\n\n\nOlder stop file only (2020-2023)\n-17.7\n-25.4 to -9.2\n1.0e-04\n\n\nNewer stop file only (2024-2026)\n-10.6\n-19.3 to -1\n3.2e-02\n\n\nDifference between files (newer relative to older)\n8.7\n-5.7 to 25.2\n2.5e-01\n\n\n\n\n\nThe main result holds under other definitions of a rainy day, after controlling for the day’s high temperature, and in each stop file separately. The difference between the two files is not statistically significant."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#conclusion",
+    "href": "rain_stops/report/rain_stops_analysis.html#conclusion",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Conclusion",
+    "text": "Conclusion\nThe results support the expectation that police make fewer stops when it rains, with about 15% fewer stops on rainy days and larger drops on heavier rain days. The stops that disappear are routine, discretionary traffic stops, especially moving violations and stops that would have ended in a citation. Stops tied to crimes, calls for help, and arrests stay in place, which suggests rain mostly affects traffic enforcement rather than police activity as a whole."
+  },
+  {
+    "objectID": "rain_stops/report/rain_stops_analysis.html#limitations",
+    "href": "rain_stops/report/rain_stops_analysis.html#limitations",
+    "title": "Rain and Police Stops in Berkeley",
+    "section": "Limitations",
+    "text": "Limitations\nThe data cannot separate less enforcement from less traffic, since fewer people drive and bike in the rain, so the results describe the total effect of rain on stops.\nRain comes from one gauge in north Berkeley, and rain in the hills or near the bay can differ.\nThe newer stop file required rebuilding the stop reason, and the two files record some fields at different rates, which the month fixed effects absorb but which limits direct comparisons of the two periods.\nThe analysis identifies patterns but does not establish causation."
   }
 ]
