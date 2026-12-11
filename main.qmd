@@ -1,7 +1,6 @@
 ---
-title: Main Narrative
-author: Team 25
-format: html
+title: Exploratory Analysis of Berkeley Police Department Transparency Data
+authors: Team 25
 jupyter:
   jupytext:
     text_representation:
@@ -15,11 +14,74 @@ jupyter:
     name: alexa-env
 ---
 
+# Introduction
+
+This project explores public safety and police activity in Berkeley
+using publicly available data from the Berkeley Police Department
+Transparency Hub. Our goal is to identify patterns in public safety
+incidents and better understand the relationships between different
+types of police activity.
+
+# Data Sources
+
+The datasets used in this project were obtained from the
+[Berkeley Police Department Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/).
+
 # Results
-### Alexa
 
-### Ash
+# Alexa Munoz
 
-### Aarya
+### Research Question
 
-### Montserrat Ibarra
+Do weekends and nighttime hours have higher rates of collisions,
+arrests, and police calls?
+
+### Process
+
+After removing records with missing timestamps, I calculated the
+average number of events per weekday and weekend day, accounting
+for the different numbers of days. Daytime was defined as 6 AM
+to 6 PM, and nighttime as 6 PM to 6 AM. 
+
+### Weekday vs. Weekend
+
+![Average events per weekday and weekend day](weekend_nighttime_analysis/images/weekday_vs_weekend.png)
+
+The results show that all three types of events occurred more
+frequently on weekdays than weekends. Arrests showed the largest
+relative decrease on weekends, at approximately 34%.
+
+### Daytime vs. Nighttime
+
+![Average events per daytime and nighttime period](weekend_nighttime_analysis/images/daytime_vs_nighttime.png)
+
+Collisions, arrests, and police calls also occurred more frequently
+during daytime hours. Collisions showed the largest relative
+decrease, with approximately 54% fewer collisions at night.
+
+### Thoughts 
+
+Opposite to my initial expectation, weekdays and daytime hours
+had higher average event counts across all three datasets.
+However, the arrest dataset covers a much shorter time period.
+Traffic volume and population activity were also not considered,
+so the results reflect event frequency rather than individual risk.
+
+[View the full analysis](weekend_nighttime_analysis/notebooks/weekend_nighttime_analysis.ipynb)
+
+## Ash 
+
+missing
+
+
+## Aarya
+
+missing
+
+# Montserrat Ibarra
+
+missing
+
+# Overall Conclusion
+missing
+
