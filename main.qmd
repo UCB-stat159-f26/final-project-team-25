@@ -183,7 +183,49 @@ enforcement from fewer people driving and biking in the rain.
 
 # Montserrat Ibarra
 
-missing
+### Research Question
+
+How well do calls for service types match recorded crimes?
+
+By "match," I mean that a call for service of a certain type is followed by an arrest of a certain type. For example, if a call for service is made for a theft, and then an arrest is made for theft, that would be considered a match. 
+
+I hope this analysis will help us understand how well the Berkeley Police Department is responding to calls for service, and whether there are any gaps in the system.
+
+### Process
+
+1. Functions: I began my anylisis by creating all the functions and helper functions that I would need to clean and analyze the data. I created functions to clean the data, link the two datasets, categorize calls and arrests, and find the time gaps between calls and arrests. I also created helper functions to make the analysis easier. All of these functions are located in `calls_vs_recorded_crimes/R/functions.R`.
+
+2. Data: I used two datasets from the Berkeley Police Transparency Hub: Calls for Service and Arrests. I cleaned and merged the datasets to make the data available for analysis using functions that I created (see `calls_vs_recorded_crimes/R/01_clean_data.R`). These data sets were linked using the incident number, and I categorized the calls and arrests into different categories.
+
+2. Analysis: I then used the functions I created to analyze the data and answer my research question. I looked at the correlation between calls for service and recorded crimes, as well as the time gaps between calls and arrests. (see `calls_vs_recorded_crimes/R/02_analyze_data.R`).
+
+### Charge and Crime Categories
+
+I began by observing the counts of arrests per combination of call and crime categories. I created a heatmap to visualize the number of arrests and it shows that there are some combinations that have a high number of arrests, while others have very few or none at all.
+
+![Heatmap of arrests by call and crime categories](calls_vs_recorded_crimes/outputs/call_vs_charge_heatmap.png) 
+
+This result shows that the call and arrest category of *Theft Fraud* has the highest number of arrests. There are a few combinations that have no arrests, such as *Traffic_Dui* *Warrant_Court* calls. This could be due to the fact that those calls for service do not result in an arrest, or that some arrests are not related to a call for service.
+
+### Match Rate Between Calls and Arrests
+
+Then, I wanted to see how well the calls for service types match the recorded crimes. I created a column chart to visualize the match rate between arrests that included the call's offense. The match rate is calculated by dividing the number of arrests that included the call's offense by the total number of calls for that type. 
+
+![Column chart of match rate between calls and arrests](calls_vs_recorded_crimes/outputs/match_rate_by_call_type.png)
+
+The results show that the match rate varies greatly between arrest types. The arrest type of *Warrant_Court* has the highest match rate, while the arrest type of *Traffic_Dui* has the lowest match rate. This could be due to discrepancies in the categorization of the calls and arrests.
+
+### Time Gaps Between Calls and Arrests
+
+I also analyzed the time gaps between calls for service and arrests. I separated the calls by source, meaning that the they're separated by whether they were made by a citizen or officer.
+
+![Bar chart of time gaps between calls and arrests](calls_vs_recorded_crimes/outputs/time_gap.png)
+
+As we can see, the time gaps between calls and arrests vary greatly between call sources. The time gaps for officer calls are much shorter, and responded whithin 5 minutes of the call being made, than those for citizen calls. This makes sense since an officer is already at the location of the incident. We can also see that some arrests can take more thank a week after the call for service was made. This can be due to the fact that some arrests are made after an investigation, and it depends on the type of call and the severity of the incident.
+
+### Thoughts
+
+As I explored my research question, I wanted to understand how well the Berkeley Police Department is responding to calls for service, and whether there are any gaps in the system. I found that there are some combinations of call and arrest categories that have a high number of arrests, while others have very few or none at all. I also found that the match rate between calls and arrests varies greatly between arrest types, and that the time gaps between calls and arrests vary greatly between call sources. Overall, I learned a lot about analyzing data independently, and I hope that my analysis will help us understand how well the Berkeley Police Department is responding to calls for service. This can also be an incentive to understand the categories of calls and arrests, and how they can be improved to better match each other.
 
 # Overall Conclusion
 missing
