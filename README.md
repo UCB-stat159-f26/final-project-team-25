@@ -121,4 +121,12 @@ visualizations are stored in the repository to support reproducibility.
 
 ## License
 
-[Add licensing information once finalized.]
+This project follows the Reproducible Research Standard
+proposed by Victoria Stodden.
+
+- Code: BSD 3-Clause License
+- Text and visualizations: CC BY 4.0
+- Original derived data: CC0 1.0, where applicable
+- Third-party data: Original source licensing conditions
+
+See the our LICENSE file for more details.
