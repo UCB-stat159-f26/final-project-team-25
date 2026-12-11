@@ -1,3 +1,106 @@
-# Final Project (Team 25): Explorative Analysis of Berkeley Police Department Transparency Datahub
+# Exploratory Analysis of Berkeley Police Department Transparency Data 
+- Final Project — Team 25
 
-This repository explores four different questions, each in a separate folder, using datasets published by Berkeley Police Department in their Transparency Hub
+## Team Members
+
+- Alexa Munoz
+- Ash
+- Aarya
+- Montserrat Ibarra
+
+## Project Overview
+
+This project explores public safety and police activity in Berkeley
+using publicly available datasets from the Berkeley Police Department
+Transparency Hub. Our group investigates four different research
+questions to better understand patterns in police activity, crime,
+traffic collisions, and calls for service.
+
+## Motivation
+
+Understanding patterns in public safety data can help identify trends
+and provide useful information to the Berkeley community. Through
+our analysis, we aim to explore relationships between different types
+of police activity and gain a better understanding of public safety
+in Berkeley.
+
+## Data Sources
+
+All datasets were obtained from the
+[Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
+
+The datasets used include:
+
+- Collision Data (Traffic Safety)
+- Arrest Log
+- Calls for Service
+- Use of Force Data
+
+## Research Questions
+
+- Do weekends and nighttime hours have higher rates of collisions,
+arrests, and police calls?
+- add second question
+- add third question
+- add fouth question
+
+
+## Repository Organization
+
+Each research question is organized into a separate folder containing
+its analysis, supporting code, data, and results.
+
+- `weekend_nighttime_analysis/`: Weekend and nighttime analysis
+- `calls_vs_recorded_crimes/`: Calls for service and recorded analysis
+- `calls_and_use_of_force/` : Calls and Use of force analysis
+- missing!!!
+
+## Installation and Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/UCB-stat159-f26/final-project-team-25.git
+cd final-project-team-25
+```
+
+This project uses both Python and R for data cleaning,
+analysis, visualization, and testing.
+
+MISSING
+
+## Running the Analysis
+
+Each research question has its own analysis files and supporting code.
+
+The shared Makefile will automate ....MISSING
+## Testing
+
+Reusable functions are documented and tested to ensure that
+the calculations work as expected.
+
+Python tests for the weekend and nighttime analysis can be run using:
+
+```bash
+cd weekend_nighttime_analysis
+python -m pytest tests/test_time_analysis.py -v
+```
+
+REST IS MISSING
+
+## Reproducibility
+
+Raw data, cleaned data, reusable functions, tests, and generated
+visualizations are stored in the repository to support reproducibility.
+
+## Project Website
+
+[Add GitHub Pages website link once published.]
+
+## Binder
+
+[Add Binder badge and link once configured.]
+
+## License
+
+[Add licensing information once finalized.]
