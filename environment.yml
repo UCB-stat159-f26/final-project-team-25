@@ -1,0 +1,27 @@
+name: stat159-team25
+
+channels:
+  - conda-forge
+
+dependencies:
+  #Python dependencies
+  - python=3.12
+  - pandas
+  - numpy
+  - matplotlib
+  - requests
+  - pytest
+
+  #R dependencies
+  - r-base>=4.3
+  - r-ggplot2
+  - r-scales
+  - r-tidyverse
+  - r-testthat
+  - r-irkernel
+
+  #tools
+  - make
+  - jupyterlab
+  - ipykernel
+  - nbconvert

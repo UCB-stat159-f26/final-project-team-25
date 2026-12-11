@@ -1,7 +1,18 @@
 ---
-title: "Main Narrative"
-author: "Team 25"
-format: html 
+title: Main Narrative
+author: Team 25
+format: html
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Alexa Env
+    language: python
+    name: alexa-env
 ---
 
 # Results
@@ -12,4 +23,3 @@ format: html
 ### Aarya
 
 ### Montserrat Ibarra
-
