@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Berkeley Public Safety Analysis"
+
+  sidebar:
+    style: docked
+    background: light
+    search: true
+
+    tools:
+      - icon: github
+        href: https://github.com/UCB-stat159-f26/final-project-team-25
+
+    contents:
+      - href: index.qmd
+        text: Home
+
+      - href: main.qmd
+        text: Main Narrative
+
+      - href: contributions_reflection.qmd
+        text: Contributions and Reflections
+
+  page-footer:
+    center: "UC Berkeley | STAT 159/259 | Team 25"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+
+execute:
+  enabled: false

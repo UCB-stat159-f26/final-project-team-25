@@ -1,0 +1,97 @@
+---
+title: Exploring Public Safety in Berkeley
+subtitle: STAT 159/259 — Fall 2026
+authors: Team 25
+toc: false
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Alexa Env
+    language: python
+    name: alexa-env
+    path: /home/jovyan/.local/share/jupyter/kernels/alexa-env
+---
+
+## About Our Project
+
+Our project explores public safety and police activity in 
+Berkeley using publicly available datasets from the Berkeley 
+Police Department Transparency Hub. Through our research, we 
+aim to identify patterns in traffic collisions, arrests, 
+calls for service, and use of force.
+
+[Explore our findings](main.qmd)
+
+---
+
+## Meet Our Team
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+![](team_images/Alexa_Munoz.jpg){width=220px fig-alt="Alexa Munoz Chavez"}
+
+### Alexa Munoz
+
+Senior Undergraduate @ UC Berkeley
+
+Major: Data Science
+
+Minor: Industrial Engineering and Operations Research
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+### Ash Htet
+
+University of California, Berkeley
+
+<!-- Add biography -->
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+### Aarya
+
+University of California, Berkeley
+
+<!-- Add biography -->
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+### Montserrat Ibarra
+
+University of California, Berkeley
+
+<!-- Add biography -->
+
+:::
+
+:::
+
+---
+
+## Explore Our Research
+
+- [Main Narrative](main.qmd)
+- [Contributions and Personal Reflections](contributions_reflection.qmd)
+
+## Reproduce Our Research
+
+Our project includes reusable functions, documented code, 
+tests, and a shared computational environment to support 
+reproducibility.
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-25/main)
+
+[GitHub Repository](https://github.com/UCB-stat159-f26/final-project-team-25)
+

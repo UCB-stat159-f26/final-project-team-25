@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 calls_and_use_of_force/data/raw/
+
+/.quarto/
+**/*.quarto_ipynb
