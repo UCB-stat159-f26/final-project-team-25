@@ -43,7 +43,7 @@ Daily rainfall from NOAA's Global Historical Climatology Network (Climate Data O
 - Do weekends and nighttime hours have higher rates of collisions,
 arrests, and police calls?
 - Do police stop fewer people when it rains, and what kinds of stops disappear?
-- add third question
+- How well do types of calls for service match recorded crimes?
 - add fouth question
 
 
@@ -53,7 +53,7 @@ Each research question is organized into a separate folder containing
 its analysis, supporting code, data, and results.
 
 - `weekend_nighttime_analysis/`: Weekend and nighttime analysis
-- `calls_vs_recorded_crimes/`: Calls for service and recorded analysis
+- `calls_vs_recorded_crimes/`: Calls for service and recorded crimes analysis
 - `calls_and_use_of_force/` : Calls and Use of force analysis
 - `rain_stops/`: Rain and police stops analysis
   
@@ -87,7 +87,7 @@ Individual analyses can also be executed separately:
 ```bash
 make alexa
 make ash
-make monste
+make montse
 make aarya
 ```
 
