@@ -18,7 +18,7 @@ pairs <- do.call(rbind, lapply(seq_len(nrow(offense)), function(i)
 # This can help us see which call types are most likely to lead to which charges. 
 # For example, we might expect that calls categorized as "robbery" would often lead to charges in the "robbery" category, while calls categorized as "disorder_property" might lead to charges in the "disorder_property" category.
 heat <- as.data.frame(table(call_category = pairs$call_category, charge = pairs$charge))
-heat$charge <- factor(heat$charge, levels = cats)
+heat$charge <- factor(heat$charge, levels = categories)
 p1 <- ggplot(heat, aes(charge, call_category, fill = Freq)) +
   geom_tile(colour = "white") + geom_text(aes(label = Freq)) +
   scale_fill_gradient(low = "grey95", high = "steelblue") +

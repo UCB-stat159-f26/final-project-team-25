@@ -2,7 +2,7 @@
 # Run from the project root: Rscript R/01_clean_data.R
 source("R/functions.R")
 library(tidyverse)
-arrests <- clean_arrests(read.csv("data/raw/arrests_log.csv", fileEncoding = "UTF-8-BOM"))
+arrests <- clean_arrests(read.csv("data/raw/Arrests_Log.csv", fileEncoding = "UTF-8-BOM"))
 calls <- read.csv("data/raw/callsforservice_csv.csv", fileEncoding = "UTF-8-BOM")
 
 linked <- link_arrests_to_calls(arrests, calls)

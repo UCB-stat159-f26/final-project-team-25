@@ -1,0 +1,8 @@
+"call_category","n","n_matched","match_rate"
+"burglary",8,6,0.75
+"disorder_property",25,11,0.44
+"robbery",4,3,0.75
+"theft_fraud",43,39,0.906976744186046
+"traffic_dui",2,0,0
+"violence_weapons",17,15,0.882352941176471
+"warrant_court",3,3,1
