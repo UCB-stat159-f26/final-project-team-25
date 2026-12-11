@@ -196,12 +196,15 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="ash" class="level3">
 <h3 class="anchored" data-anchor-id="ash">Ash</h3>
+<p>I analyzed the Calls for Service and Use of Force data from the Berkeley Police Transparency Hub using Python. I looked at how call types vary by hour and priority level, and how arrest rates differ by the reason force was used. I wrote five documented functions and four tests, and made the figures and summary tables used in the main narrative. I also wrote the README for my folder, <code>calls_and_use_of_force/</code>, and added my sections to the main narrative and the website home page.</p>
 </section>
 <section id="aarya" class="level3">
 <h3 class="anchored" data-anchor-id="aarya">Aarya</h3>
+<p>I analyzed whether Berkeley police make fewer stops when it rains and which kinds of stops are affected. I combined the two BPD Stop Data files into one dataset and paired it with daily rainfall from NOAA weather stations in Berkeley. I built the analysis in R as a reproducible pipeline with shared helper functions, unit tests, its own Makefile, and a conda environment file. I fit Poisson regression models to estimate the rain effect overall and for each kind of stop, ran robustness checks, and made four figures. I also wrote the READMEs for my folder, added my analysis to the team Makefile and environment, and added my section to the main narrative.</p>
 </section>
 <section id="montserrat-ibarra" class="level3">
 <h3 class="anchored" data-anchor-id="montserrat-ibarra">Montserrat Ibarra</h3>
+<p>I contributed to the project by analyzing the relationship between calls for service and recorded crimes (arrests) in Berkeley. I used two datasets, which I cleaned and merged together to make the data available for analysis. Then, I came up with a plan to find a correlation between the two variables, and how could it be interpreted. I created functions to link the two datasets, categorize calls and arrests, to find the the time gaps between calls and arrests, among other helper functions. Using these, I created a heatmap to visualize the number of arrests within each combination of call and arrest category, a column chart to visualize the match rate between calls and arrests, and a bar chart to visualize the time gaps between calls and arrests. I also wrote test cases to ensure that the functions were working properly. Finally, I organized my analysis, datasets, scripts, and results into a separate folder within our shared GitHub repository.</p>
 </section>
 </section>
 <section id="personal-reflections" class="level2">
@@ -212,12 +215,15 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="ash-1" class="level3">
 <h3 class="anchored" data-anchor-id="ash-1">Ash</h3>
+<p>I wanted to compare arrest rates by how each call came in, but none of the Use of Force incidents matched a call by incident number. I had to change my second question to compare arrest rates by the reason force was used. I learned to check that two datasets can actually be joined before planning an analysis around them. I also learned to be careful with what the results mean: they show an association, not a cause, and they depend on choices such as counting an incident as an arrest when any subject was arrested. The most confusing part was working with Git on a shared repository, especially pulling, pushing and merging my folder without changing my teammates’ work. If I did this again, I would check how the datasets connect at the start, and ask my team earlier how we would merge our work.</p>
 </section>
 <section id="aarya-1" class="level3">
 <h3 class="anchored" data-anchor-id="aarya-1">Aarya</h3>
+<p>From this project, I learned how to combine data from different sources and make sure it lines up correctly. One of the challenges I faced was that the two stop files recorded information differently, and the newer one was missing the reason for each stop. As a result of this, I had to rebuild it from other columns and check that it matched the older file. Another challenge I faced was that the rain gauges are read in the morning, so I had to shift the weather dates to match the day the rain actually fell. I was really surprised that rain mostly reduced traffic stops, while pedestrian stops and arrests barely changed. The project helped me become more comfortable using Makefiles, conda environments, GitHub branches, and merging my work into a shared repository without changing my teammates’ work. If I were to do this project again, I would try to find traffic volume data so I could tell whether there are fewer stops because police enforce less or because fewer people are on the road when it rains.</p>
 </section>
 <section id="montserrat-ibarra-1" class="level3">
 <h3 class="anchored" data-anchor-id="montserrat-ibarra-1">Montserrat Ibarra</h3>
+<p>At first, I thought this project would be simpler than it actually was. It was complicated to come up with a plan to answer my research question. I had to think about how to define what I was asking, and then think about what analysis would be appropriate to answer it. I also had to think about how to clean the data, and how to link the two datasets together. I ran into some challenges when I was trying to link the two datasets, because the data was not always consistent. I also had to think about how to visualize the data in a way that would be easy to understand. Overall,I learned so much about analyzing data independently (without any given prompt).</p>
 
 
 </section>

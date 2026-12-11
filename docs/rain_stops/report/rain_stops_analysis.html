@@ -179,7 +179,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#research-question" id="toc-research-question" class="nav-link active" data-scroll-target="#research-question">Research Question</a></li>
+  <li><a href="#rain-and-police-stops-in-berkeley" id="toc-rain-and-police-stops-in-berkeley" class="nav-link active" data-scroll-target="#rain-and-police-stops-in-berkeley">Rain and Police Stops in Berkeley</a>
+  <ul class="collapse">
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a></li>
   <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
   <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">Data Cleaning</a></li>
   <li><a href="#rainy-vs.-dry-days" id="toc-rainy-vs.-dry-days" class="nav-link" data-scroll-target="#rainy-vs.-dry-days">Rainy vs.&nbsp;Dry Days</a>
@@ -191,6 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#robustness-checks" id="toc-robustness-checks" class="nav-link" data-scroll-target="#robustness-checks">Robustness Checks</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -216,52 +219,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>read_result <span class="ot">=</span> <span class="cf">function</span>(file) {</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">read_csv</span>(<span class="fu">file.path</span>(<span class="st">".."</span>, <span class="st">"results"</span>, file), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"summary_stats.csv"</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>main_effect <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"main_effect.csv"</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>timing <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"timing_check.csv"</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>intensity <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"intensity.csv"</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>by_category <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"by_category.csv"</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>differences <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"category_differences.csv"</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>robustness <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"robustness.csv"</span>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>agreement <span class="ot">=</span> <span class="fu">read_result</span>(<span class="st">"station_agreement.csv"</span>)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Size of a percent change, rounded, without the minus sign</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>fmt <span class="ot">=</span> <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.1f"</span>, <span class="fu">abs</span>(x))</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent change of one kind of stop</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>cat_pct <span class="ot">=</span> <span class="cf">function</span>(dim, cat) {</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    by_category <span class="sc">%&gt;%</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">filter</span>(</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        dimension <span class="sc">==</span> dim,</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        category <span class="sc">==</span> cat) <span class="sc">%&gt;%</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="fu">pull</span>(pct_change)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Table of percent changes with 95% confidence intervals</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>pct_table <span class="ot">=</span> <span class="cf">function</span>(df, label_col, label_name) {</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">=</span> df <span class="sc">%&gt;%</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">transmute</span>(</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> .data[[label_col]],</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        <span class="at">change =</span> <span class="fu">round</span>(pct_change, <span class="dv">1</span>),</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">ci =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(ci_low, <span class="dv">1</span>), <span class="st">" to "</span>, <span class="fu">round</span>(ci_high, <span class="dv">1</span>)),</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">p =</span> <span class="fu">signif</span>(p_value, <span class="dv">2</span>))</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable</span>(</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        out,</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        <span class="at">col.names =</span> <span class="fu">c</span>(label_name, <span class="st">"Change in stops (%)"</span>, <span class="st">"95% CI"</span>, <span class="st">"p-value"</span>))</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
+<section id="rain-and-police-stops-in-berkeley" class="level1">
+<h1>Rain and Police Stops in Berkeley</h1>
 <section id="research-question" class="level2">
 <h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
 <p>Do police stop fewer people when it rains, and what kinds of stops disappear?</p>
@@ -271,67 +230,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="data-sources">Data Sources</h2>
 <p><strong>BPD Stop Data</strong>, published in two files, one covering October 2020 through December 2023 and one covering January 2024 onward.</p>
 <p><strong>NOAA daily rainfall</strong> from three Berkeley weather stations, used as supporting data to label each day as rainy or dry.</p>
+<div id="b322c59a" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>suppressPackageStartupMessages({</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    library(readr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    library(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>read_result <span class="op">=</span> function(<span class="bu">file</span>) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    read_csv(<span class="bu">file</span>.path(<span class="st">".."</span>, <span class="st">"results"</span>, <span class="bu">file</span>), show_col_types <span class="op">=</span> FALSE)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="op">=</span> read_result(<span class="st">"summary_stats.csv"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>main_effect <span class="op">=</span> read_result(<span class="st">"main_effect.csv"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>timing <span class="op">=</span> read_result(<span class="st">"timing_check.csv"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>intensity <span class="op">=</span> read_result(<span class="st">"intensity.csv"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>by_category <span class="op">=</span> read_result(<span class="st">"by_category.csv"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>differences <span class="op">=</span> read_result(<span class="st">"category_differences.csv"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>robustness <span class="op">=</span> read_result(<span class="st">"robustness.csv"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>agreement <span class="op">=</span> read_result(<span class="st">"station_agreement.csv"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Table of percent changes with 95% confidence intervals</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>pct_table <span class="op">=</span> function(df, label_col, label_name) {</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> df <span class="op">%&gt;%</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      transmute(</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        label <span class="op">=</span> .data[[label_col]],</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        change <span class="op">=</span> <span class="bu">round</span>(pct_change, <span class="dv">1</span>),</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        ci <span class="op">=</span> paste0(<span class="bu">round</span>(ci_low, <span class="dv">1</span>), <span class="st">" to "</span>, <span class="bu">round</span>(ci_high, <span class="dv">1</span>)),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> signif(p_value, <span class="dv">2</span>))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    names(out) <span class="op">=</span> c(label_name, <span class="st">"Change in stops (%)"</span>, <span class="st">"95% CI"</span>, <span class="st">"p-value"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="im">as</span>.data.frame(out)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </section>
 <section id="data-cleaning" class="level2">
 <h2 class="anchored" data-anchor-id="data-cleaning">Data Cleaning</h2>
 <p>Each row of the raw stop files is one person, so stops involving several people were collapsed to one row per stop. The two files describe the same fields with slightly different wording, so stop types, call-for-service flags, and results were mapped to shared labels. The newer file has no primary reason for the stop, so the reason was rebuilt from which follow-up questions the officer answered, a rule that reproduces the published reason for every stop in the older file.</p>
-<p>Rain comes from the volunteer gauge BERKELEY 1.1 NE, which reported every day of the study period. A second Berkeley gauge agreed with it closely, with a correlation of 0.93 and the same rainy or dry call on 98% of days. Gauges are read around 7 am and NOAA files each reading under that morning, so each stop date was matched to the next morning’s reading. A day counts as rainy when at least 1 mm fell.</p>
-<p>The cleaning code is in the scripts/cleaning folder and scripts/build_daily.R, and the shared functions are tested in the tests folder.</p>
-<div class="cell">
+<p>Rain comes from the volunteer gauge BERKELEY 1.1 NE, which reported every day of the study period. Gauges are read around 7 am and NOAA files each reading under that morning, so each stop date was matched to the next morning’s reading. A day counts as rainy when at least 1 mm fell. The cleaning code is in the scripts/cleaning folder and scripts/build_daily.R.</p>
+<p>A second Berkeley gauge agreed closely with the main one.</p>
+<div id="b6c7a604" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="sc">%&gt;%</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"mean"</span>), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">2</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Period"</span>, <span class="st">"Days"</span>, <span class="st">"Rainy days"</span>, <span class="st">"Stops"</span>, <span class="st">"Mean stops per dry day"</span>, <span class="st">"Mean stops per rainy day"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>agreement <span class="op">%&gt;%</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  mutate(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    correlation <span class="op">=</span> <span class="bu">round</span>(correlation, <span class="dv">2</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    same_rainy_day_call <span class="op">=</span> <span class="bu">round</span>(same_rainy_day_call, <span class="dv">2</span>)) <span class="op">%&gt;%</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="im">as</span>.data.frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 12%">
-<col style="width: 6%">
-<col style="width: 13%">
-<col style="width: 7%">
-<col style="width: 28%">
-<col style="width: 31%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Period</th>
-<th style="text-align: right;">Days</th>
-<th style="text-align: right;">Rainy days</th>
-<th style="text-align: right;">Stops</th>
-<th style="text-align: right;">Mean stops per dry day</th>
-<th style="text-align: right;">Mean stops per rainy day</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">2020-2023</td>
-<td style="text-align: right;">1187</td>
-<td style="text-align: right;">149</td>
-<td style="text-align: right;">17554</td>
-<td style="text-align: right;">15.25</td>
-<td style="text-align: right;">11.56</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024-2026</td>
-<td style="text-align: right;">877</td>
-<td style="text-align: right;">135</td>
-<td style="text-align: right;">10650</td>
-<td style="text-align: right;">12.33</td>
-<td style="text-align: right;">11.10</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">All</td>
-<td style="text-align: right;">2064</td>
-<td style="text-align: right;">284</td>
-<td style="text-align: right;">28204</td>
-<td style="text-align: right;">14.04</td>
-<td style="text-align: right;">11.34</td>
-</tr>
-</tbody>
-</table>
 </div>
+<div id="6590b514" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="op">%&gt;%</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  mutate(across(starts_with(<span class="st">"mean"</span>), <span class="op">~</span> <span class="bu">round</span>(.x, <span class="dv">2</span>))) <span class="op">%&gt;%</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="im">as</span>.data.frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -344,52 +299,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="rainy-vs.-dry-days" class="level2">
 <h2 class="anchored" data-anchor-id="rainy-vs.-dry-days">Rainy vs.&nbsp;Dry Days</h2>
 <p>Daily stop counts were modeled with Poisson regression, with fixed effects for each calendar month and each day of the week. Storms often last several days, so standard errors were clustered by week. The functions that fit the models are in R/model_helpers.R.</p>
-<p>Rainy days had 14.5% fewer stops than comparable dry days, with a 95% confidence interval from 8.2% to 20.4% fewer.</p>
-<section id="rain-intensity" class="level3">
-<h3 class="anchored" data-anchor-id="rain-intensity">Rain Intensity</h3>
-<div class="cell">
+<div id="fcd979e2" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pct_table</span>(intensity, <span class="st">"intensity"</span>, <span class="st">"Rain compared with dry days"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pct_table(main_effect, <span class="st">"term"</span>, <span class="st">"Rainy day"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 39%">
-<col style="width: 28%">
-<col style="width: 21%">
-<col style="width: 11%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Rain compared with dry days</th>
-<th style="text-align: right;">Change in stops (%)</th>
-<th style="text-align: left;">95% CI</th>
-<th style="text-align: right;">p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Light (up to 2.5 mm)</td>
-<td style="text-align: right;">-5.8</td>
-<td style="text-align: left;">-14.4 to 3.7</td>
-<td style="text-align: right;">2.2e-01</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Moderate (2.5 to 10 mm)</td>
-<td style="text-align: right;">-15.5</td>
-<td style="text-align: left;">-23.3 to -7</td>
-<td style="text-align: right;">6.0e-04</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Heavy (over 10 mm)</td>
-<td style="text-align: right;">-20.5</td>
-<td style="text-align: left;">-28.7 to -11.4</td>
-<td style="text-align: right;">3.4e-05</td>
-</tr>
-</tbody>
-</table>
 </div>
+<p>Rainy days had about 14.5% fewer stops than comparable dry days.</p>
+<section id="rain-intensity" class="level3">
+<h3 class="anchored" data-anchor-id="rain-intensity">Rain Intensity</h3>
+<div id="c884ea26" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pct_table(intensity, <span class="st">"intensity"</span>, <span class="st">"Rain compared with dry days"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -397,53 +320,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>Change in daily stops by rain intensity</figcaption>
 </figure>
 </div>
-<p>The drop grows with the amount of rain. Light rain makes little measurable difference, while heavy rain over 10 mm cuts stops by about 20.5%.</p>
+<p>The drop grows with the amount of rain. Light rain makes little measurable difference, while heavy rain over 10 mm cuts stops by about 20%.</p>
 </section>
 <section id="timing-check" class="level3">
 <h3 class="anchored" data-anchor-id="timing-check">Timing Check</h3>
-<div class="cell">
+<div id="81fbe03d" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pct_table</span>(timing, <span class="st">"window"</span>, <span class="st">"When the rain fell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pct_table(timing, <span class="st">"window"</span>, <span class="st">"When the rain fell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">When the rain fell</th>
-<th style="text-align: right;">Change in stops (%)</th>
-<th style="text-align: left;">95% CI</th>
-<th style="text-align: right;">p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Two days before</td>
-<td style="text-align: right;">-6.2</td>
-<td style="text-align: left;">-12.6 to 0.7</td>
-<td style="text-align: right;">7.9e-02</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Day before</td>
-<td style="text-align: right;">-11.5</td>
-<td style="text-align: left;">-17.9 to -4.6</td>
-<td style="text-align: right;">1.4e-03</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Same day (main)</td>
-<td style="text-align: right;">-14.5</td>
-<td style="text-align: left;">-20.4 to -8.2</td>
-<td style="text-align: right;">1.6e-05</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Day after (placebo)</td>
-<td style="text-align: right;">-2.8</td>
-<td style="text-align: left;">-9.7 to 4.5</td>
-<td style="text-align: right;">4.4e-01</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -457,106 +342,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="which-stops-disappear" class="level2">
 <h2 class="anchored" data-anchor-id="which-stops-disappear">Which Stops Disappear</h2>
 <p>The same model was fit separately to each kind of stop.</p>
-<div class="cell">
+<div id="3a357809" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>by_category <span class="sc">%&gt;%</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dimension <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"type"</span>, <span class="st">"reason"</span>, <span class="st">"dispatched"</span>, <span class="st">"result"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">category =</span> <span class="fu">paste0</span>(category, <span class="st">" (n = "</span>, <span class="fu">format</span>(total_stops, <span class="at">big.mark =</span> <span class="st">","</span>), <span class="st">")"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pct_table</span>(<span class="st">"category"</span>, <span class="st">"Kind of stop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>by_category <span class="op">%&gt;%</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">filter</span>(dimension <span class="op">%</span><span class="kw">in</span><span class="op">%</span> c(<span class="st">"type"</span>, <span class="st">"reason"</span>, <span class="st">"dispatched"</span>, <span class="st">"result"</span>)) <span class="op">%&gt;%</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  mutate(category <span class="op">=</span> paste0(category, <span class="st">" (n = "</span>, <span class="bu">format</span>(total_stops, big.mark <span class="op">=</span> <span class="st">","</span>), <span class="st">")"</span>)) <span class="op">%&gt;%</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  pct_table(<span class="st">"category"</span>, <span class="st">"Kind of stop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 57%">
-<col style="width: 19%">
-<col style="width: 14%">
-<col style="width: 7%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Kind of stop</th>
-<th style="text-align: right;">Change in stops (%)</th>
-<th style="text-align: left;">95% CI</th>
-<th style="text-align: right;">p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Dispatched (call for service) (n = 8,603)</td>
-<td style="text-align: right;">-2.2</td>
-<td style="text-align: left;">-9.7 to 5.9</td>
-<td style="text-align: right;">5.8e-01</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Self-initiated (n = 19,601)</td>
-<td style="text-align: right;">-19.7</td>
-<td style="text-align: left;">-26.8 to -11.9</td>
-<td style="text-align: right;">3.2e-06</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Other (warrant, probation, consent, truancy) (n = 1,450)</td>
-<td style="text-align: right;">10.4</td>
-<td style="text-align: left;">-6.6 to 30.5</td>
-<td style="text-align: right;">2.5e-01</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Suspected crime (n = 9,058)</td>
-<td style="text-align: right;">-1.3</td>
-<td style="text-align: left;">-8.5 to 6.5</td>
-<td style="text-align: right;">7.3e-01</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Traffic violation (n = 17,696)</td>
-<td style="text-align: right;">-22.6</td>
-<td style="text-align: left;">-30 to -14.4</td>
-<td style="text-align: right;">6.0e-07</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Arrest or cite and release (n = 5,270)</td>
-<td style="text-align: right;">2.0</td>
-<td style="text-align: left;">-8.7 to 13.9</td>
-<td style="text-align: right;">7.3e-01</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Citation (n = 8,818)</td>
-<td style="text-align: right;">-29.2</td>
-<td style="text-align: left;">-40.2 to -16.2</td>
-<td style="text-align: right;">6.0e-05</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">No action or other (n = 4,298)</td>
-<td style="text-align: right;">-5.9</td>
-<td style="text-align: left;">-15.5 to 4.8</td>
-<td style="text-align: right;">2.7e-01</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Warning (n = 9,818)</td>
-<td style="text-align: right;">-13.3</td>
-<td style="text-align: left;">-21.2 to -4.7</td>
-<td style="text-align: right;">3.2e-03</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Bicycle (n = 472)</td>
-<td style="text-align: right;">-7.9</td>
-<td style="text-align: left;">-38.4 to 37.7</td>
-<td style="text-align: right;">6.9e-01</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Pedestrian (n = 9,456)</td>
-<td style="text-align: right;">-0.6</td>
-<td style="text-align: left;">-7.7 to 7</td>
-<td style="text-align: right;">8.7e-01</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Vehicle (n = 18,276)</td>
-<td style="text-align: right;">-21.4</td>
-<td style="text-align: left;">-28.7 to -13.3</td>
-<td style="text-align: right;">1.5e-06</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -564,131 +357,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>Change in daily stops of each kind on rainy days</figcaption>
 </figure>
 </div>
-<p>Nearly all of the missing stops are traffic stops. Vehicle stops fall 21.4% while pedestrian stops change by only 0.6%, and traffic violation stops fall 22.6% while stops for a suspected crime change by only 1.3%. Stops ending in a citation fall 29.2%, while stops ending in an arrest do not change.</p>
+<p>Nearly all of the missing stops are traffic stops. Vehicle stops fall about 21% while pedestrian stops barely change, and traffic violation stops fall about 23% while stops for a suspected crime hold steady. Stops ending in a citation fall about 29%, while stops ending in an arrest do not change.</p>
 <p>To test whether these gaps are real, pairs of stop types were modeled together, with every term interacted with the stop type.</p>
-<div class="cell">
+<div id="3e725b45" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>differences <span class="sc">%&gt;%</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">pct_change =</span> difference_in_rain_effect_pct) <span class="sc">%&gt;%</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pct_table</span>(<span class="st">"comparison"</span>, <span class="st">"Comparison"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>differences <span class="op">%&gt;%</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  rename(pct_change <span class="op">=</span> difference_in_rain_effect_pct) <span class="op">%&gt;%</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  pct_table(<span class="st">"comparison"</span>, <span class="st">"Comparison"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 52%">
-<col style="width: 21%">
-<col style="width: 16%">
-<col style="width: 8%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Comparison</th>
-<th style="text-align: right;">Change in stops (%)</th>
-<th style="text-align: left;">95% CI</th>
-<th style="text-align: right;">p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Vehicle vs Pedestrian</td>
-<td style="text-align: right;">-20.9</td>
-<td style="text-align: left;">-29.5 to -11.2</td>
-<td style="text-align: right;">6.6e-05</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Traffic violation vs Suspected crime</td>
-<td style="text-align: right;">-21.6</td>
-<td style="text-align: left;">-30.3 to -11.8</td>
-<td style="text-align: right;">4.9e-05</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Self-initiated vs Dispatched (call for service)</td>
-<td style="text-align: right;">-17.8</td>
-<td style="text-align: left;">-26.5 to -8.2</td>
-<td style="text-align: right;">5.0e-04</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <p>Rain cuts vehicle, traffic violation, and self-initiated stops by significantly more than pedestrian, suspected crime, and dispatched stops.</p>
 </section>
 <section id="robustness-checks" class="level2">
 <h2 class="anchored" data-anchor-id="robustness-checks">Robustness Checks</h2>
-<div class="cell">
+<div id="ad4019bf" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pct_table</span>(robustness, <span class="st">"check"</span>, <span class="st">"Check"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pct_table(robustness, <span class="st">"check"</span>, <span class="st">"Check"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 58%">
-<col style="width: 19%">
-<col style="width: 14%">
-<col style="width: 7%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Check</th>
-<th style="text-align: right;">Change in stops (%)</th>
-<th style="text-align: left;">95% CI</th>
-<th style="text-align: right;">p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Main: rain of 1 mm or more</td>
-<td style="text-align: right;">-14.5</td>
-<td style="text-align: left;">-20.4 to -8.2</td>
-<td style="text-align: right;">1.6e-05</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Any measurable rain (over 0 mm)</td>
-<td style="text-align: right;">-13.4</td>
-<td style="text-align: left;">-19 to -7.4</td>
-<td style="text-align: right;">2.5e-05</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rain of 5 mm or more</td>
-<td style="text-align: right;">-18.8</td>
-<td style="text-align: left;">-26.2 to -10.7</td>
-<td style="text-align: right;">1.7e-05</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Days with temperature data, no temperature control</td>
-<td style="text-align: right;">-15.6</td>
-<td style="text-align: left;">-23.1 to -7.5</td>
-<td style="text-align: right;">3.1e-04</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Days with temperature data, controlling for high temperature</td>
-<td style="text-align: right;">-15.0</td>
-<td style="text-align: left;">-22.9 to -6.3</td>
-<td style="text-align: right;">1.1e-03</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Older stop file only (2020-2023)</td>
-<td style="text-align: right;">-17.7</td>
-<td style="text-align: left;">-25.4 to -9.2</td>
-<td style="text-align: right;">1.0e-04</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Newer stop file only (2024-2026)</td>
-<td style="text-align: right;">-10.6</td>
-<td style="text-align: left;">-19.3 to -1</td>
-<td style="text-align: right;">3.2e-02</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Difference between files (newer relative to older)</td>
-<td style="text-align: right;">8.7</td>
-<td style="text-align: left;">-5.7 to 25.2</td>
-<td style="text-align: right;">2.5e-01</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <p>The main result holds under other definitions of a rainy day, after controlling for the day’s high temperature, and in each stop file separately. The difference between the two files is not statistically significant.</p>
 </section>
@@ -704,6 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The analysis identifies patterns but does not establish causation.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

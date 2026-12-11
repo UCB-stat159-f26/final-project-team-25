@@ -208,7 +208,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>What percentage of Use of Force incidents end in an arrest, and how does that percentage differ by the reason force was used?</p>
 <p>We use the Use of Force data (03/2021 to current) from the Berkeley Police Transparency Hub: 9,959 rows covering 1,974 incidents.</p>
-<div id="36f126fa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:20:18.545656Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:20:18.545474Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:20:20.265476Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:20:20.264495Z&quot;}}" data-execution_count="1">
+<div id="36f126fa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T23:16:47.103351Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T23:16:47.103159Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T23:16:48.788971Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T23:16:48.788140Z&quot;}}" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -219,7 +219,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="arrest-rate-by-reason-for-force" class="level2">
 <h2 class="anchored" data-anchor-id="arrest-rate-by-reason-for-force">Arrest rate by reason for force</h2>
 <p>We count each incident once. It counts as an arrest if any subject in it was arrested. Each incident uses the first reason listed, and reasons with fewer than 20 incidents are dropped.</p>
-<div id="03931bb6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:20:20.267433Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:20:20.267184Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:20:20.775855Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:20:20.774974Z&quot;}}" data-execution_count="2">
+<div id="03931bb6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T23:16:48.791451Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T23:16:48.791205Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T23:16:49.298930Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T23:16:49.297991Z&quot;}}" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>force <span class="op">=</span> pd.read_csv(<span class="st">"../data/raw/use_of_force.csv"</span>, low_memory<span class="op">=</span><span class="va">False</span>)</span>
@@ -237,7 +237,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-stdout">
 <pre><code>                         count  arrest_pct
 Use of Force Reason                       
-Effect an Arrest           725        81.4
+Effect an Arrest           726        81.4
 Resisting Arrest           217        72.8
 Assault on Officer          93        66.7
 Fleeing                    128        65.6
