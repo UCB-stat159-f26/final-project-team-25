@@ -40,6 +40,9 @@ The datasets used include:
 
 - Do weekends and nighttime hours have higher rates of collisions,
 arrests, and police calls?
+- When do people call the police in Berkeley, how urgent are the calls, and
+how often does use of force end in an arrest? (Ash: calls for service and use
+of force)
 - add second question
 - add third question
 - add fouth question
@@ -96,6 +99,13 @@ is updated regularly, results may vary slightly over time.
 
 Reusable functions are documented and tested to ensure that
 the calculations work as expected.
+
+Python tests for the calls and use of force analysis can be run using:
+
+```bash
+cd calls_and_use_of_force/code
+python -m pytest -q
+```
 
 Python tests for the weekend and nighttime analysis can be run using:
 

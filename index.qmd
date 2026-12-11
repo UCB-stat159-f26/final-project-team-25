@@ -48,11 +48,19 @@ Minor: Industrial Engineering and Operations Research
 
 ::: {.g-col-12 .g-col-md-6}
 
+![](team_images/Ash.jpeg){width=220px fig-alt="Ash Htet"}
+
 ### Ash Htet
 
 University of California, Berkeley
 
-<!-- Add biography -->
+Major: Data Science and Statistics
+
+Minor: Computer Science
+
+For this project, I analyzed the Calls for Service and Use of Force data,
+looking at when people call the police and how often use of force ends in
+an arrest.
 
 :::
 

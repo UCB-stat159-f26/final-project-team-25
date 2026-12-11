@@ -22,6 +22,8 @@ My contribution to this project was analyzing whether weekends and nighttime hou
 
 ### Ash
 
+I analyzed the Calls for Service and Use of Force data from the Berkeley Police Transparency Hub using Python. I looked at how call types vary by hour and priority level, and how arrest rates differ by the reason force was used. I wrote five documented functions and four tests, and made the figures and summary tables used in the main narrative. I also wrote the README for my folder, `calls_and_use_of_force/`, and added my sections to the main narrative and the website home page.
+
 ### Aarya
 
 ### Montserrat Ibarra
@@ -33,6 +35,8 @@ My contribution to this project was analyzing whether weekends and nighttime hou
 From this project, I learned how to work with more datasets. One of the challenges I had was that the three datasets covered different time periods so I had to consider how to make fair comparisons. I was also really surprised to find that all three types of events occurred more frequently during weekdays and daytime hours, since I initially expected the opposite. This project helped me become more comfortable using GitHub branches, writing reusable functions, and collaborating on a shared repository. If I were to do this project again, I would try to obtain more historical arrest data to make the comparisons more consistent.
 
 ### Ash
+
+I wanted to compare arrest rates by how each call came in, but none of the Use of Force incidents matched a call by incident number. I had to change my second question to compare arrest rates by the reason force was used. I learned to check that two datasets can actually be joined before planning an analysis around them. I also learned to be careful with what the results mean: they show an association, not a cause, and they depend on choices such as counting an incident as an arrest when any subject was arrested. The most confusing part was working with Git on a shared repository, especially pulling, pushing and merging my folder without changing my teammates' work. If I did this again, I would check how the datasets connect at the start, and ask my team earlier how we would merge our work.
 
 ### Aarya
 
