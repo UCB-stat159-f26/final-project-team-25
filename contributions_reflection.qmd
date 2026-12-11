@@ -27,6 +27,8 @@ I analyzed the Calls for Service and Use of Force data from the Berkeley Police 
 ### Aarya
 
 ### Montserrat Ibarra
+I contributed to the project by analyzing the relationship between calls for service and recorded crimes (arrests) in Berkeley. I used two datasets, which I cleaned and merged together to make the data available for analysis. Then, I came up with a plan to find a correlation between the two variables, and how could it be interpreted. I created functions to link the two datasets, categorize calls and arrests, to find the the time gaps between calls and arrests, among other helper functions. Using these, I created a heatmap to visualize the 
+number of arrests within each combination of call and arrest category, a column chart to visualize the match rate between calls and arrests, and a bar chart to visualize the time gaps between calls and arrests. I also wrote test cases to ensure that the functions were working properly. Finally, I organized my analysis, datasets, scripts, and results into a separate folder within our shared GitHub repository.
 
 ## Personal Reflections
 
@@ -41,3 +43,5 @@ I wanted to compare arrest rates by how each call came in, but none of the Use o
 ### Aarya
 
 ### Montserrat Ibarra
+
+At first, I thought this project would be simpler than it actually was. It was complicated to come up with a plan to answer my research question. I had to think about how to define what I was asking, and then think about what analysis would be appropriate to answer it. I also had to think about how to clean the data, and how to link the two datasets together. I learned a lot about data cleaning, and how to use functions to make my code more efficient. I also learned how to create visualizations that effectively communicate my findings. If I were to do this project again, I would try to find more data to analyze, and I would also try to come up with a more specific research question.

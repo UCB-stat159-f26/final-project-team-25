@@ -1,0 +1,163 @@
+---
+title: Rain and Police Stops in Berkeley
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+# Rain and Police Stops in Berkeley
+
+## Research Question
+
+Do police stop fewer people when it rains, and what kinds of stops disappear?
+
+I decided to explore this question because rain changes how many people are outside and how they travel, and it may also change how willing officers are to start an encounter on the street. Knowing which stops disappear on rainy days shows which parts of police activity depend on conditions and which stay steady no matter the weather.
+
+## Data Sources
+
+**BPD Stop Data**, published in two files, one covering October 2020 through December 2023 and one covering January 2024 onward.
+
+**NOAA daily rainfall** from three Berkeley weather stations, used as supporting data to label each day as rainy or dry.
+
+```{python}
+suppressPackageStartupMessages({
+    library(readr)
+    library(dplyr)
+})
+
+read_result = function(file) {
+    read_csv(file.path("..", "results", file), show_col_types = FALSE)
+}
+
+summary_stats = read_result("summary_stats.csv")
+main_effect = read_result("main_effect.csv")
+timing = read_result("timing_check.csv")
+intensity = read_result("intensity.csv")
+by_category = read_result("by_category.csv")
+differences = read_result("category_differences.csv")
+robustness = read_result("robustness.csv")
+agreement = read_result("station_agreement.csv")
+
+# Table of percent changes with 95% confidence intervals
+pct_table = function(df, label_col, label_name) {
+    out = df %>%
+      transmute(
+        label = .data[[label_col]],
+        change = round(pct_change, 1),
+        ci = paste0(round(ci_low, 1), " to ", round(ci_high, 1)),
+        p = signif(p_value, 2))
+    names(out) = c(label_name, "Change in stops (%)", "95% CI", "p-value")
+    as.data.frame(out)
+}
+```
+
+## Data Cleaning
+
+Each row of the raw stop files is one person, so stops involving several people were collapsed to one row per stop. The two files describe the same fields with slightly different wording, so stop types, call-for-service flags, and results were mapped to shared labels. The newer file has no primary reason for the stop, so the reason was rebuilt from which follow-up questions the officer answered, a rule that reproduces the published reason for every stop in the older file.
+
+Rain comes from the volunteer gauge BERKELEY 1.1 NE, which reported every day of the study period. Gauges are read around 7 am and NOAA files each reading under that morning, so each stop date was matched to the next morning's reading. A day counts as rainy when at least 1 mm fell. The cleaning code is in the scripts/cleaning folder and scripts/build_daily.R.
+
+A second Berkeley gauge agreed closely with the main one.
+
+```{python}
+agreement %>%
+  mutate(
+    correlation = round(correlation, 2),
+    same_rainy_day_call = round(same_rainy_day_call, 2)) %>%
+  as.data.frame()
+```
+
+```{python}
+summary_stats %>%
+  mutate(across(starts_with("mean"), ~ round(.x, 2))) %>%
+  as.data.frame()
+```
+
+![Monthly stops and rain](../figures/graph_monthly_context.png)
+
+Berkeley's rain comes in winter storms, so rainy days were compared with dry days in the same month and on the same weekday rather than with the whole year.
+
+## Rainy vs. Dry Days
+
+Daily stop counts were modeled with Poisson regression, with fixed effects for each calendar month and each day of the week. Storms often last several days, so standard errors were clustered by week. The functions that fit the models are in R/model_helpers.R.
+
+```{python}
+pct_table(main_effect, "term", "Rainy day")
+```
+
+Rainy days had about 14.5% fewer stops than comparable dry days.
+
+### Rain Intensity
+
+```{python}
+pct_table(intensity, "intensity", "Rain compared with dry days")
+```
+
+![Change in daily stops by rain intensity](../figures/graph_intensity.png)
+
+The drop grows with the amount of rain. Light rain makes little measurable difference, while heavy rain over 10 mm cuts stops by about 20%.
+
+### Timing Check
+
+```{python}
+pct_table(timing, "window", "When the rain fell")
+```
+
+![Timing check](../figures/graph_timing.png)
+
+Rain on the stop day has the largest effect and rain on the following day, which cannot affect stops that already happened, has none. This supports matching each stop to the next morning's gauge reading.
+
+## Which Stops Disappear
+
+The same model was fit separately to each kind of stop.
+
+```{python}
+by_category %>%
+  filter(dimension %in% c("type", "reason", "dispatched", "result")) %>%
+  mutate(category = paste0(category, " (n = ", format(total_stops, big.mark = ","), ")")) %>%
+  pct_table("category", "Kind of stop")
+```
+
+![Change in daily stops of each kind on rainy days](../figures/graph_by_category.png)
+
+Nearly all of the missing stops are traffic stops. Vehicle stops fall about 21% while pedestrian stops barely change, and traffic violation stops fall about 23% while stops for a suspected crime hold steady. Stops ending in a citation fall about 29%, while stops ending in an arrest do not change.
+
+To test whether these gaps are real, pairs of stop types were modeled together, with every term interacted with the stop type.
+
+```{python}
+differences %>%
+  rename(pct_change = difference_in_rain_effect_pct) %>%
+  pct_table("comparison", "Comparison")
+```
+
+Rain cuts vehicle, traffic violation, and self-initiated stops by significantly more than pedestrian, suspected crime, and dispatched stops.
+
+## Robustness Checks
+
+```{python}
+pct_table(robustness, "check", "Check")
+```
+
+The main result holds under other definitions of a rainy day, after controlling for the day's high temperature, and in each stop file separately. The difference between the two files is not statistically significant.
+
+## Conclusion
+
+The results support the expectation that police make fewer stops when it rains, with about 15% fewer stops on rainy days and larger drops on heavier rain days. The stops that disappear are routine, discretionary traffic stops, especially moving violations and stops that would have ended in a citation. Stops tied to crimes, calls for help, and arrests stay in place, which suggests rain mostly affects traffic enforcement rather than police activity as a whole.
+
+## Limitations
+
+The data cannot separate less enforcement from less traffic, since fewer people drive and bike in the rain, so the results describe the total effect of rain on stops.
+
+Rain comes from one gauge in north Berkeley, and rain in the hills or near the bay can differ.
+
+The newer stop file required rebuilding the stop reason, and the two files record some fields at different rates, which the month fixed effects absorb but which limits direct comparisons of the two periods.
+
+The analysis identifies patterns but does not establish causation.
