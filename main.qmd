@@ -69,9 +69,72 @@ so the results reflect event frequency rather than individual risk.
 
 [View the full analysis](weekend_nighttime_analysis/notebooks/weekend_nighttime_analysis.ipynb)
 
-## Ash 
+# Ash Htet
 
-missing
+### Research Questions
+
+1. When do people call the police in Berkeley, and how urgent are the calls?
+2. How often does a use of force incident end in an arrest, and does this
+   depend on the reason force was used?
+
+### Process
+
+I used the Calls for Service data (362,868 calls) and the Use of Force data
+(9,959 rows, 1,974 incidents, March 2021 to current). The analysis downloads
+both datasets directly from the Transparency Hub.
+
+For Question 1, I converted call times to Berkeley local time, counted calls
+by type and hour for the ten most common call types, and compared priority
+levels across call types. For Question 2, I counted each incident once and
+marked it as an arrest if any subject in it was arrested. I used the first
+reason for force listed for each incident and dropped reasons with fewer
+than 20 incidents.
+
+I planned to compare arrest rates by how a call came in, but no Use of Force
+incident matched a call by incident number. I therefore changed the question
+to compare arrest rates by the reason force was used.
+
+### Calls by Type and Hour
+
+![Calls by type and hour](calls_and_use_of_force/outputs/q1_type_hour.png)
+
+Different calls peak at very different times. Noise disturbances happen
+mostly late at night, security checks peak around noon, and theft calls are
+mostly during the day.
+
+### Priority Level by Call Type
+
+![Priority level by call type](calls_and_use_of_force/outputs/q1_type_priority.png)
+
+Priority level mostly depends on the type of call. Parking, noise, advice and
+security check calls are almost all Level 4, while welfare checks and
+wireless 911 calls are almost all Level 2. Theft calls are split across
+levels.
+
+### Arrests After Use of Force
+
+![Arrest rate by reason for force](calls_and_use_of_force/outputs/q2_by_reason.png)
+
+Overall, 62.4% of use of force incidents ended in an arrest. The rate was
+81.4% when force was used to make an arrest, but only 7.5% for 5150 mental
+health detentions.
+
+### Testing
+
+I wrote five documented functions in `ash_utils.py` and four tests in
+`test_ash_utils.py` (all passing). They cover the local-time conversion, the
+call counts by type and hour, the arrest flag, the comparison by call source,
+and the arrest percentage by group.
+
+### Thoughts
+
+The data has no incident number shared between calls and use of force, so I
+could not link an incident to the call that started it. An incident counts as
+an arrest when any subject was arrested, and priority levels come from the
+department's own coding. These results show association, not cause.
+
+[View the call analysis](calls_and_use_of_force/code/ash_q1.ipynb) |
+[View the use of force analysis](calls_and_use_of_force/code/ash_q2b.ipynb)
 
 
 # Aarya
