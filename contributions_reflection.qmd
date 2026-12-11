@@ -1,12 +1,24 @@
 ---
-title: "Authors' Contributions and Personal Reflections"
-author: "Team 25"
-format: html
+title: Authors Contributions and Personal Reflections
+author: Team 25
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Alexa Env
+    language: python
+    name: alexa-env
 ---
 
-# Contributions
+## Contributions
 
 ### Alexa Munoz
+
+My contribution to this project was analyzing whether weekends and nighttime hours have higher rates of collisions, arrests, and police calls in Berkeley. I collected, cleaned, and analyzed three datasets from the Berkeley Police Transparency Hub using Python. I created visualizations to compare the average number of events across different time periods, developed two reusable functions, and wrote three test cases. I also organized my analysis, datasets, scripts, and results into a separate folder within our shared GitHub repository.
 
 ### Ash
 
@@ -14,12 +26,14 @@ format: html
 
 ### Montserrat Ibarra
 
-# Personal Reflections
+## Personal Reflections
 
 ### Alexa Munoz
 
+From this project, I learned how to work with more datasets. One of the challenges I had was that the three datasets covered different time periods so I had to consider how to make fair comparisons. I was also really surprised to find that all three types of events occurred more frequently during weekdays and daytime hours, since I initially expected the opposite. This project helped me become more comfortable using GitHub branches, writing reusable functions, and collaborating on a shared repository. If I were to do this project again, I would try to obtain more historical arrest data to make the comparisons more consistent.
+
 ### Ash
 
-## Aarya
+### Aarya
 
 ### Montserrat Ibarra
