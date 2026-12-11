@@ -9,9 +9,9 @@ jupyter:
       format_version: '1.0'
       jupytext_version: 1.19.5
   kernelspec:
-    display_name: R
-    language: R
-    name: ir
+    display_name: Alexa Env
+    language: python
+    name: alexa-env
 ---
 
 # Introduction
@@ -283,4 +283,3 @@ will help us understand how well the Berkeley Police Department is
 responding to calls for service. This can also be an incentive to 
 understand the categories of calls and arrests, and how they can be 
 improved to better match each other.
-
