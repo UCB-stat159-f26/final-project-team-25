@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Weekend and Nighttime Public Safety Trends in Berkeley – Berkeley Public Safety Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ead9f1bdf0c7c4106173c65559f0c542.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
+      Berkeley Public Safety Analysis
+      </li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Berkeley Public Safety Analysis</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/UCB-stat159-f26/final-project-team-25" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../main.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Narrative</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contributions_reflection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributions and Reflections</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link active" data-scroll-target="#research-question">Research Question</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">Data Cleaning</a></li>
+  <li><a href="#weekend-vs.-weekday-analysis" id="toc-weekend-vs.-weekday-analysis" class="nav-link" data-scroll-target="#weekend-vs.-weekday-analysis">Weekend vs.&nbsp;Weekday Analysis</a>
+  <ul class="collapse">
+  <li><a href="#weekend-vs.-weekday-findings" id="toc-weekend-vs.-weekday-findings" class="nav-link" data-scroll-target="#weekend-vs.-weekday-findings">Weekend vs.&nbsp;Weekday Findings</a></li>
+  </ul></li>
+  <li><a href="#daytime-vs.-nighttime-analysis" id="toc-daytime-vs.-nighttime-analysis" class="nav-link" data-scroll-target="#daytime-vs.-nighttime-analysis">Daytime vs.&nbsp;Nighttime Analysis</a>
+  <ul class="collapse">
+  <li><a href="#daytime-vs.-nighttime-findings" id="toc-daytime-vs.-nighttime-findings" class="nav-link" data-scroll-target="#daytime-vs.-nighttime-findings">Daytime vs.&nbsp;Nighttime Findings</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Weekend and Nighttime Public Safety Trends in Berkeley</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="research-question" class="level2">
+<h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
+<p>Do weekends and nighttime hours have higher rates of collisions, arrests, and police calls?</p>
+<p>I decided to explores this question because I want to know how public safety incidents vary depending on the day of the week and time of day. Understanding these patterns could help Berkeley identify when additional public safety resources may be needed.</p>
+</section>
+<section id="data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources">Data Sources</h2>
+<ul>
+<li>Collision Data</li>
+<li>Arrest log</li>
+<li>Calls for Service</li>
+</ul>
+<div id="6557c012-40c6-4103-85dd-ed04c81ff2eb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:13.085218Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:13.085018Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.087154Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.086220Z&quot;}}" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>collisions <span class="op">=</span> pd.read_csv(<span class="st">"../data/raw/Collision_Data_(2011_to_Current)_-5081589139416405175 (1).csv"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>arrests <span class="op">=</span> pd.read_csv(<span class="st">"../data/raw/Arrests_Log.csv"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>calls <span class="op">=</span> pd.read_csv(<span class="st">"../data/raw/callsforservice_csv.csv"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sys.path.append(<span class="st">"../scripts"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> time_analysis <span class="im">import</span> weekend_analysis, nighttime_analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="5e4dcb67-d293-46d7-a225-b01a9f18d57e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.089009Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.088826Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.108442Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.107592Z&quot;}}" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>collisions.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">DateTime</th>
+<th data-quarto-table-cell-role="th">Date</th>
+<th data-quarto-table-cell-role="th">Time</th>
+<th data-quarto-table-cell-role="th">Month</th>
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Day of Week</th>
+<th data-quarto-table-cell-role="th">Hour</th>
+<th data-quarto-table-cell-role="th">Accident Location</th>
+<th data-quarto-table-cell-role="th">PCF Description</th>
+<th data-quarto-table-cell-role="th">PCF Category</th>
+<th data-quarto-table-cell-role="th">Involved Objects</th>
+<th data-quarto-table-cell-role="th">Party at Fault</th>
+<th data-quarto-table-cell-role="th">Suspected Serious Injury</th>
+<th data-quarto-table-cell-role="th">Suspected Minor Injury</th>
+<th data-quarto-table-cell-role="th">Suspected Possible Injury</th>
+<th data-quarto-table-cell-role="th">Injury Severity</th>
+<th data-quarto-table-cell-role="th">ObjectId</th>
+<th data-quarto-table-cell-role="th">x</th>
+<th data-quarto-table-cell-role="th">y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1/2/2022 3:38:00 AM</td>
+<td>2022-01-01</td>
+<td>19:38:00</td>
+<td>1.0</td>
+<td>2022.0</td>
+<td>5.0</td>
+<td>19.0</td>
+<td>Adeline Street &amp; Harmon Street</td>
+<td>VC 22350: Unsafe speed for prevailing conditions</td>
+<td>Speed Laws</td>
+<td>1 Electric Skateboard, 1 Car</td>
+<td>Driver</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Unspecified Injury</td>
+<td>1</td>
+<td>-1.361116e+07</td>
+<td>4.558214e+06</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>6/10/2022 6:19:00 PM</td>
+<td>2022-06-10</td>
+<td>11:19:00</td>
+<td>6.0</td>
+<td>2022.0</td>
+<td>4.0</td>
+<td>11.0</td>
+<td>Adeline Street &amp; Harmon Street</td>
+<td>VC 22350: Unsafe speed for prevailing conditions</td>
+<td>Speed Laws</td>
+<td>1 Car, 1 Parked Vehicle</td>
+<td>Driver</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>No Injury</td>
+<td>2</td>
+<td>-1.361116e+07</td>
+<td>4.558214e+06</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>9/18/2022 1:38:00 AM</td>
+<td>2022-09-17</td>
+<td>18:38:00</td>
+<td>9.0</td>
+<td>2022.0</td>
+<td>5.0</td>
+<td>18.0</td>
+<td>Adeline Street &amp; Harmon Street</td>
+<td>VC 22350: Unsafe speed for prevailing conditions</td>
+<td>Speed Laws</td>
+<td>1 Car, 1 Parked Vehicle</td>
+<td>Driver</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Unspecified Injury</td>
+<td>3</td>
+<td>-1.361116e+07</td>
+<td>4.558214e+06</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>9/20/2022 10:56:00 PM</td>
+<td>2022-09-20</td>
+<td>15:56:00</td>
+<td>9.0</td>
+<td>2022.0</td>
+<td>1.0</td>
+<td>15.0</td>
+<td>Adeline Street &amp; Harmon Street</td>
+<td>VC 21801(a): Failure to yield before left turn...</td>
+<td>Turning, Starting, Signaling</td>
+<td>1 Motorcycle, 1 Car</td>
+<td>Driver</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Unspecified Injury</td>
+<td>4</td>
+<td>-1.361116e+07</td>
+<td>4.558214e+06</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>12/13/2020 11:09:00 PM</td>
+<td>2020-12-13</td>
+<td>15:09:00</td>
+<td>12.0</td>
+<td>2020.0</td>
+<td>6.0</td>
+<td>15.0</td>
+<td>Adeline Street &amp; Harmon Street</td>
+<td>VC 22450(a): Failure to stop at stop sign or l...</td>
+<td>Signs, Signals, Markings</td>
+<td>1 Bicycle, 1 Car</td>
+<td>Driver</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Unspecified Injury</td>
+<td>5</td>
+<td>-1.361116e+07</td>
+<td>4.558214e+06</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="8d13ff85-c197-4f8f-8697-3c63b79f6554" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.110233Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.110014Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.119441Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.118409Z&quot;}}" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>arrests.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Statute</th>
+<th data-quarto-table-cell-role="th">Statute_Description</th>
+<th data-quarto-table-cell-role="th">Statute_Type</th>
+<th data-quarto-table-cell-role="th">Date_and_Time</th>
+<th data-quarto-table-cell-role="th">Arrest_Number</th>
+<th data-quarto-table-cell-role="th">Arrest_Type</th>
+<th data-quarto-table-cell-role="th">Date_of_Birth</th>
+<th data-quarto-table-cell-role="th">Eyes</th>
+<th data-quarto-table-cell-role="th">Subject</th>
+<th data-quarto-table-cell-role="th">Age</th>
+<th data-quarto-table-cell-role="th">Hair</th>
+<th data-quarto-table-cell-role="th">Height</th>
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">Sex</th>
+<th data-quarto-table-cell-role="th">Weight</th>
+<th data-quarto-table-cell-role="th">Case_Number</th>
+<th data-quarto-table-cell-role="th">ObjectId</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Warr - Out (F); Warr - Out (F); 422 (A) - F</td>
+<td>Outside Warrant Felony; Outside Warrant Felony...</td>
+<td>Penal Code; Penal Code; Penal Code</td>
+<td>2026/11/16 02:29:00+00</td>
+<td>43031</td>
+<td>On-View Arrest IBR</td>
+<td>1967/08/16</td>
+<td>NaN</td>
+<td>WANJIKO HARDIN</td>
+<td>59</td>
+<td>Black</td>
+<td>5 ft. 11 in.</td>
+<td>Black</td>
+<td>Male</td>
+<td>175.0</td>
+<td>2026-00051200</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>647(F)</td>
+<td>DISORDERLY CONDUCT:ALCOHOL</td>
+<td>Penal Code</td>
+<td>2026/11/15 22:13:00+00</td>
+<td>43022</td>
+<td>Summoned/Cited IBR</td>
+<td>1991/11/14</td>
+<td>Brown</td>
+<td>NICANOR GALLEGOS</td>
+<td>35</td>
+<td>Brown</td>
+<td>5 ft. 5 in.</td>
+<td>Other</td>
+<td>Male</td>
+<td>157.0</td>
+<td>2026-00051170</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>211; 1203.2 - F; 11377 (A) - M; 11364(A); 368 ...</td>
+<td>ROBBERY FIRST DEGREE HOME INVASION; PROBATION ...</td>
+<td>Penal Code; Penal Code; Health and Safety; Hea...</td>
+<td>2026/11/15 17:08:00+00</td>
+<td>43037</td>
+<td>On-View Arrest IBR</td>
+<td>1980/08/04</td>
+<td>Brown</td>
+<td>ABDULFATAH IDRIS</td>
+<td>46</td>
+<td>Brown</td>
+<td>5 ft. 8 in.</td>
+<td>Other</td>
+<td>Male</td>
+<td>160.0</td>
+<td>2026-00051145</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Warr - BPD (F); 647(F); 530.5 (A); 11364(A); 1...</td>
+<td>Felony Warrant; DISORDERLY CONDUCT:ALCOHOL; GE...</td>
+<td>Penal Code; Penal Code; Penal Code; Health and...</td>
+<td>2026/11/15 09:25:00+00</td>
+<td>43038</td>
+<td>On-View Arrest IBR</td>
+<td>1996/12/14</td>
+<td>Hazel</td>
+<td>ALEXANDER JEFFRIES</td>
+<td>30</td>
+<td>Brown</td>
+<td>6 ft. 0 in.</td>
+<td>White</td>
+<td>Male</td>
+<td>122.0</td>
+<td>2026-00051121</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>11364(A)</td>
+<td>POSSESS UNLAWFUL PARAPHERNALIA</td>
+<td>Health and Safety</td>
+<td>2026/11/14 03:48:00+00</td>
+<td>43021</td>
+<td>Summoned/Cited IBR</td>
+<td>1988/05/24</td>
+<td>Brown</td>
+<td>DOMINIC STANEK</td>
+<td>38</td>
+<td>Black</td>
+<td>6 ft. 1 in.</td>
+<td>Black</td>
+<td>Male</td>
+<td>195.0</td>
+<td>2026-00050922</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="a7b96556-5f9d-45c6-8eec-d84292235f45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.121419Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.121206Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.128651Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.127608Z&quot;}}" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>calls.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Incident_Number</th>
+<th data-quarto-table-cell-role="th">CreateDatetime</th>
+<th data-quarto-table-cell-role="th">Call_Type</th>
+<th data-quarto-table-cell-role="th">Source</th>
+<th data-quarto-table-cell-role="th">Progress</th>
+<th data-quarto-table-cell-role="th">Priority</th>
+<th data-quarto-table-cell-role="th">Dispositions</th>
+<th data-quarto-table-cell-role="th">Block_Address</th>
+<th data-quarto-table-cell-role="th">City</th>
+<th data-quarto-table-cell-role="th">ZIP_Code</th>
+<th data-quarto-table-cell-role="th">NonBerkeley_Address</th>
+<th data-quarto-table-cell-role="th">ObjectId</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2026-00054080</td>
+<td>2026/12/05 13:31:03+00</td>
+<td>CFS 10851 - Stolen Vehicle</td>
+<td>911 Call</td>
+<td>Just Prior</td>
+<td>Level 2</td>
+<td>NaN</td>
+<td>2500 PRINCE ST</td>
+<td>BERKELEY</td>
+<td>94705.0</td>
+<td>NaN</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2026-00054077</td>
+<td>2026/12/05 10:23:37+00</td>
+<td>CFS 1033A - Audible Alarm</td>
+<td>Telephone</td>
+<td>In Progress</td>
+<td>Level 3</td>
+<td>Building Secure and Tight</td>
+<td>2300 5TH ST</td>
+<td>BERKELEY</td>
+<td>94710.0</td>
+<td>NaN</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2026-00054076</td>
+<td>2026/12/05 10:16:20+00</td>
+<td>CFS 415E - Noise Disturbance</td>
+<td>Telephone</td>
+<td>In Progress</td>
+<td>Level 4</td>
+<td>MDT Narrative Only</td>
+<td>1600 OXFORD ST</td>
+<td>BERKELEY</td>
+<td>94709.0</td>
+<td>NaN</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2026-00054072</td>
+<td>2026/12/05 10:10:41+00</td>
+<td>CFS T - Traffic Stop</td>
+<td>Officer Initiated</td>
+<td>In Progress</td>
+<td>Level 0</td>
+<td>RIPA</td>
+<td>UNIVERSITY AVE&nbsp;&nbsp;&amp;&nbsp;&nbsp;ACTON ST</td>
+<td>BERKELEY</td>
+<td>94702.0</td>
+<td>NaN</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2026-00054073</td>
+<td>2026/12/05 10:08:03+00</td>
+<td>CFS W911 - Wireless 911</td>
+<td>911 Call</td>
+<td>In Progress</td>
+<td>Level 2</td>
+<td>MDT Narrative Only</td>
+<td>2500 HILLEGASS AVE</td>
+<td>BERKELEY</td>
+<td>94704.0</td>
+<td>NaN</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="7cac6300-50f4-4176-9032-3c81195d3e36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.130584Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.130424Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.133777Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.132919Z&quot;}}" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Collisions:"</span>, collisions.shape)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Arrests:"</span>, arrests.shape)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Calls for Service:"</span>, calls.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Collisions: (16639, 19)
+Arrests: (176, 17)
+Calls for Service: (362868, 12)</code></pre>
+</div>
+</div>
+<div id="7481ba7f-7e3f-4b6b-8bfd-05b239a7d962" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.135406Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.135213Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.138515Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.137731Z&quot;}}" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Collision columns:"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(collisions.columns.tolist())</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Arrest columns:"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(arrests.columns.tolist())</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Calls for Service columns:"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calls.columns.tolist())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Collision columns:
+['DateTime', 'Date', 'Time', 'Month', 'Year', 'Day of Week', 'Hour', 'Accident Location', 'PCF Description', 'PCF Category', 'Involved Objects', 'Party at Fault', 'Suspected Serious Injury', 'Suspected Minor Injury', 'Suspected Possible Injury', 'Injury Severity', 'ObjectId', 'x', 'y']
+
+Arrest columns:
+['Statute', 'Statute_Description', 'Statute_Type', 'Date_and_Time', 'Arrest_Number', 'Arrest_Type', 'Date_of_Birth', 'Eyes', 'Subject', 'Age', 'Hair', 'Height', 'Race', 'Sex', 'Weight', 'Case_Number', 'ObjectId']
+
+Calls for Service columns:
+['Incident_Number', 'CreateDatetime', 'Call_Type', 'Source', 'Progress', 'Priority', 'Dispositions', 'Block_Address', 'City', 'ZIP_Code', 'NonBerkeley_Address', 'ObjectId']</code></pre>
+</div>
+</div>
+</section>
+<section id="data-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="data-cleaning">Data Cleaning</h2>
+<p>After looking at the columns in all datasets i am now going to clean the data but only keep the relevant columns for my question. I will also check for missing data in the datasets.</p>
+<div id="500e867f-a9eb-4e68-bd6c-b5f91abafc6f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.140246Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.140051Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.149148Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.147650Z&quot;}}" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>collisions_clean <span class="op">=</span> collisions[[<span class="st">"Date"</span>, <span class="st">"Time"</span>]].copy()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>arrests_clean <span class="op">=</span> arrests[[<span class="st">"Date_and_Time"</span>, <span class="st">"Arrest_Number"</span>]].copy()</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>calls_clean <span class="op">=</span> calls[[<span class="st">"CreateDatetime"</span>, <span class="st">"Incident_Number"</span>]].copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="15b9e328-87ef-499c-ae97-6484a55f1072" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.150893Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.150684Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.254501Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.253584Z&quot;}}" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>collisions_clean[<span class="st">"Datetime"</span>] <span class="op">=</span> pd.to_datetime(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    collisions_clean[<span class="st">"Date"</span>] <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> collisions_clean[<span class="st">"Time"</span>],</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    errors<span class="op">=</span><span class="st">"coerce"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>arrests_clean[<span class="st">"Datetime"</span>] <span class="op">=</span> pd.to_datetime(</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    arrests_clean[<span class="st">"Date_and_Time"</span>], errors<span class="op">=</span><span class="st">"coerce"</span>, utc<span class="op">=</span><span class="va">True</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>).dt.tz_convert(<span class="st">"America/Los_Angeles"</span>).dt.tz_localize(<span class="va">None</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>calls_clean[<span class="st">"Datetime"</span>] <span class="op">=</span> pd.to_datetime(</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    calls_clean[<span class="st">"CreateDatetime"</span>], errors<span class="op">=</span><span class="st">"coerce"</span>, utc<span class="op">=</span><span class="va">True</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>).dt.tz_convert(<span class="st">"America/Los_Angeles"</span>).dt.tz_localize(<span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="0c1effe2-e713-4b40-8d2b-7507a369d4b3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.256470Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.256286Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.260824Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.259910Z&quot;}}" data-execution_count="9">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing collision dates:"</span>, collisions_clean[<span class="st">"Datetime"</span>].isna().<span class="bu">sum</span>())</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing arrest dates:"</span>, arrests_clean[<span class="st">"Datetime"</span>].isna().<span class="bu">sum</span>())</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing call dates:"</span>, calls_clean[<span class="st">"Datetime"</span>].isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Missing collision dates: 101
+Missing arrest dates: 0
+Missing call dates: 82</code></pre>
+</div>
+</div>
+<div id="72c77541-eefa-4c7f-b735-86f442f8dcd7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.262350Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.262177Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.283787Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.282680Z&quot;}}" data-execution_count="10">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>collisions_clean <span class="op">=</span> collisions_clean.dropna(subset<span class="op">=</span>[<span class="st">"Datetime"</span>])</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>arrests_clean <span class="op">=</span> arrests_clean.dropna(subset<span class="op">=</span>[<span class="st">"Datetime"</span>])</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>calls_clean <span class="op">=</span> calls_clean.dropna(subset<span class="op">=</span>[<span class="st">"Datetime"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="a3f143cc-422e-4210-894b-532d47fe3203" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.285565Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.285400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.291895Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.290794Z&quot;}}" data-execution_count="11">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Collisions:"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(collisions_clean[<span class="st">"Datetime"</span>].<span class="bu">min</span>())</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(collisions_clean[<span class="st">"Datetime"</span>].<span class="bu">max</span>())</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Arrests:"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(arrests_clean[<span class="st">"Datetime"</span>].<span class="bu">min</span>())</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(arrests_clean[<span class="st">"Datetime"</span>].<span class="bu">max</span>())</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Calls for Service:"</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calls_clean[<span class="st">"Datetime"</span>].<span class="bu">min</span>())</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calls_clean[<span class="st">"Datetime"</span>].<span class="bu">max</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Collisions:
+2007-12-03 16:30:00
+2026-11-01 19:15:00
+
+Arrests:
+2026-10-31 13:47:00
+2026-11-25 07:42:00
+
+Calls for Service:
+2021-01-01 00:03:50
+2026-12-05 05:31:03</code></pre>
+</div>
+</div>
+<div id="8b622956-a230-47ea-bab1-33320acf5cbd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.294063Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.293898Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.359350Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.358129Z&quot;}}" data-execution_count="12">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Repeated arrest IDs:"</span>,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>      arrests_clean[<span class="st">"Arrest_Number"</span>].duplicated().<span class="bu">sum</span>())</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Repeated call IDs:"</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>      calls_clean[<span class="st">"Incident_Number"</span>].duplicated().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Repeated arrest IDs: 0
+Repeated call IDs: 0</code></pre>
+</div>
+</div>
+<p>The date and time columns were converted into a consistent datetime format. There were 101 invalid collision timestamps, 0 invalid arrest timestamps, and 82 invalid police call timestamps. Records without usable timestamps were removed because they could not be categorized by day or time.</p>
+<div id="90f0e570-33b0-4816-81a1-6747ff25014d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.361364Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.361175Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.390534Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.389159Z&quot;}}" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>collisions_clean <span class="op">=</span> collisions_clean[</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    (collisions_clean[<span class="st">"Datetime"</span>] <span class="op">&gt;=</span> <span class="st">"2021-01-01"</span>) <span class="op">&amp;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    (collisions_clean[<span class="st">"Datetime"</span>] <span class="op">&lt;</span> <span class="st">"2026-01-01"</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>].copy()</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>calls_clean <span class="op">=</span> calls_clean[</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    (calls_clean[<span class="st">"Datetime"</span>] <span class="op">&gt;=</span> <span class="st">"2021-01-01"</span>) <span class="op">&amp;</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    (calls_clean[<span class="st">"Datetime"</span>] <span class="op">&lt;</span> <span class="st">"2026-01-01"</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>].copy()</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>arrests_clean <span class="op">=</span> arrests_clean[</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    (arrests_clean[<span class="st">"Datetime"</span>] <span class="op">&gt;=</span> <span class="st">"2026-11-02"</span>) <span class="op">&amp;</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    (arrests_clean[<span class="st">"Datetime"</span>] <span class="op">&lt;</span> <span class="st">"2026-11-25"</span>)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>].copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="weekend-vs.-weekday-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="weekend-vs.-weekday-analysis">Weekend vs.&nbsp;Weekday Analysis</h2>
+<p>This section compares the average number of collisions, arrests, and police calls on weekdays and weekends.</p>
+<p>The function I created is under the scripts folder.</p>
+<div id="baa9c12e-8d6e-4ed2-8ac7-65ab45a64d73" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.393377Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.393148Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:16.440582Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:16.439502Z&quot;}}" data-execution_count="14">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>weekend_results <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Collisions"</span>: weekend_analysis(</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>        collisions_clean, <span class="st">"2021-01-01"</span>, <span class="st">"2025-12-31"</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Arrests"</span>: weekend_analysis(</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        arrests_clean, <span class="st">"2026-11-02"</span>, <span class="st">"2026-11-24"</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Police Calls"</span>: weekend_analysis(</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        calls_clean, <span class="st">"2021-01-01"</span>, <span class="st">"2025-12-31"</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>}).T</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>weekend_results.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Weekday</th>
+<th data-quarto-table-cell-role="th">Weekend</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Collisions</th>
+<td>2.48</td>
+<td>1.87</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Arrests</th>
+<td>7.88</td>
+<td>5.17</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Police Calls</th>
+<td>173.93</td>
+<td>154.84</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="777245ae-e7b2-4aaa-83a5-1e0b4c8042d2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:16.442505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:16.442314Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:17.112343Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:17.111243Z&quot;}}" data-execution_count="15">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">4</span>))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, event <span class="kw">in</span> <span class="bu">enumerate</span>(weekend_results.index):</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    weekend_results.loc[event].plot(</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        kind<span class="op">=</span><span class="st">"bar"</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>        ax<span class="op">=</span>axes[i],</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>[<span class="st">"steelblue"</span>, <span class="st">"orange"</span>],</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>        rot<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    axes[i].set_title(event)</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    axes[i].set_ylabel(<span class="st">"Average Events per Day"</span>)</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Weekday vs. Weekend Public Safety Events"</span>)</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"../images/weekday_vs_weekend.png"</span>,</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>            dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="weekend_nighttime_analysis_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="weekend-vs.-weekday-findings" class="level3">
+<h3 class="anchored" data-anchor-id="weekend-vs.-weekday-findings">Weekend vs.&nbsp;Weekday Findings</h3>
+<p>The results show that collisions, arrests, and police calls occurred more frequently on weekdays than weekends. Arrests showed the largest percentage decrease on weekends, followed by collisions and police calls. These findings suggest that weekends do not necessarily experience higher levels of public safety activity.</p>
+</section>
+</section>
+<section id="daytime-vs.-nighttime-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="daytime-vs.-nighttime-analysis">Daytime vs.&nbsp;Nighttime Analysis</h2>
+<p>This section compares public safety events during daytime and nighttime hours. Daytime is defined as 6 AM to 6 PM, while nighttime is defined as 6 PM to 6 AM.</p>
+<p>The function I created is under the scripts folder.</p>
+<div id="64a4dd4c-0b5e-4b02-bf23-8f71d38ad96b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:17.114876Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:17.114581Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:17.153041Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:17.152235Z&quot;}}" data-execution_count="16">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>nighttime_results <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Collisions"</span>: nighttime_analysis(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        collisions_clean, <span class="st">"2021-01-01"</span>, <span class="st">"2025-12-31"</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Arrests"</span>: nighttime_analysis(</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        arrests_clean, <span class="st">"2026-11-02"</span>, <span class="st">"2026-11-24"</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Police Calls"</span>: nighttime_analysis(</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>        calls_clean, <span class="st">"2021-01-01"</span>, <span class="st">"2025-12-31"</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>}).T</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>nighttime_results.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Daytime</th>
+<th data-quarto-table-cell-role="th">Nighttime</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Collisions</th>
+<td>1.57</td>
+<td>0.73</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Arrests</th>
+<td>4.52</td>
+<td>2.65</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Police Calls</th>
+<td>103.80</td>
+<td>64.67</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="30f5cc2c-d375-4a97-b1a7-dad9dbc43666" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:17.154759Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:17.154550Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:17.734796Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:17.733799Z&quot;}}" data-execution_count="17">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">4</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, event <span class="kw">in</span> <span class="bu">enumerate</span>(nighttime_results.index):</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    nighttime_results.loc[event].plot(</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>        kind<span class="op">=</span><span class="st">"bar"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>        ax<span class="op">=</span>axes[i],</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>[<span class="st">"steelblue"</span>, <span class="st">"orange"</span>],</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>        rot<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    axes[i].set_title(event)</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    axes[i].set_ylabel(<span class="st">"Average Events per 12-Hour Period"</span>)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Daytime vs. Nighttime Public Safety Events"</span>)</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"../images/daytime_vs_nighttime.png"</span>,</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>            dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="weekend_nighttime_analysis_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="daytime-vs.-nighttime-findings" class="level3">
+<h3 class="anchored" data-anchor-id="daytime-vs.-nighttime-findings">Daytime vs.&nbsp;Nighttime Findings</h3>
+<p>The results show that collisions, arrests, and police calls occurred more frequently during the daytime than nighttime. Collisions showed the largest relative decrease at night. These findings suggest that public safety activity is more frequent during daytime hours in Berkeley.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The results did not support the expectation that weekends and nighttime hours would have higher rates of collisions, arrests, and police calls. Instead, all three datasets showed higher average event counts during weekdays and daytime hours. These patterns may be related to higher levels of traffic, business activity, and daily routines during these periods. However, further analysis would be needed to determine the causes.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li>The arrest dataset covers a much shorter time period than the collision and police call datasets.</li>
+<li>Records with missing timestamps were excluded.</li>
+<li>Daytime and nighttime were defined using fixed hours.</li>
+<li>The analysis measures event frequency rather than individual risk because population and traffic volume were not considered.</li>
+<li>The analysis identifies patterns but does not establish causation.</li>
+</ul>
+<div id="9b5b6370-d848-438a-bec2-5326b1c79e11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:17.737025Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:17.736828Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:17.762768Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:17.761757Z&quot;}}" data-execution_count="18">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>weekend_results.to_csv(<span class="st">"../data/clean/weekend_results.csv"</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>nighttime_results.to_csv(<span class="st">"../data/clean/nighttime_results.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="eb144013-5033-4f12-88ae-584ca0639d83" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T10:18:17.764826Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T10:18:17.764570Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T10:18:18.199585Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T10:18:18.198745Z&quot;}}" data-execution_count="19">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>collisions_clean.to_csv(<span class="st">"../data/clean/collisions_clean.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>arrests_clean.to_csv(<span class="st">"../data/clean/arrests_clean.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>calls_clean.to_csv(<span class="st">"../data/clean/calls_clean.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>UC Berkeley | STAT 159/259 | Team 25</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

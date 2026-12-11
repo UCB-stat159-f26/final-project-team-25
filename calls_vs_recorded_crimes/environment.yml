@@ -1,0 +1,12 @@
+name: calls-vs-arrests
+channels:
+  - conda-forge
+dependencies:
+  - r-base>=4.3
+  - r-ggplot2
+  - r-scales
+  - r-tidyverse
+  - r-testthat
+  - make
+  - jupyterlab
+  - r-irkernel

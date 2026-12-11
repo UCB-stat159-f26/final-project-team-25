@@ -1,0 +1,55 @@
+Licensing Statement
+
+STAT 159/259 — Fall 2026
+Final Project — Team 25
+University of California, Berkeley
+
+This project follows the principles of the Reproducible Research Standard proposed by Victoria Stodden. Our goal is to support reproducibility, encourage the sharing and reuse of research, and provide appropriate credit to the original authors.
+
+1. Software and Code
+
+The original Python and R code, reusable functions, tests, and computational workflows developed by Team 25 are licensed under the BSD 3-Clause License.
+
+BSD 3-Clause License
+
+Copyright (c) 2026, STAT 159 Team 25
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+2. Text, Figures, and Media
+
+Original written reports, documentation, figures, visualizations, and website content created by Team 25 are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+These materials may be shared and adapted provided that appropriate credit is given to the original authors, a link to the license is included, and any changes are indicated.
+
+License: https://creativecommons.org/licenses/by/4.0/
+
+3. Data
+
+The original datasets used in this project were obtained from the Berkeley Police Department Transparency Hub.
+
+Source: https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/
+
+Third-party datasets remain subject to their original licensing conditions and applicable legal requirements. Team 25 does not claim ownership of these datasets or grant additional rights to them.
+
+To the extent that Team 25 owns rights in original derived data and statistical summary tables, those rights are waived under the CC0 1.0 Universal Public Domain Dedication. This dedication does not override any third-party rights or applicable privacy requirements.
+
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+4. Attribution
+
+We encourage users of this project to acknowledge Team 25 and the Berkeley Police Department Transparency Hub when reproducing or building upon our research.
+
+5. Reference
+
+Stodden, V. (2009). Enabling Reproducible Research: Licensing Scientific Innovation. International Journal of Communications Law and Policy, Issue 13.
+
+https://stodden.net/papers/ijclp-STODDEN-2009.pdf

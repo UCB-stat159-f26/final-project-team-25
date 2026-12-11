@@ -1,0 +1,132 @@
+# Exploratory Analysis of Berkeley Police Department Transparency Data 
+- Final Project — Team 25
+
+## Team Members
+
+- Alexa Munoz
+- Ash
+- Aarya
+- Montserrat Ibarra
+
+## Project Overview
+
+This project explores public safety and police activity in Berkeley
+using publicly available datasets from the Berkeley Police Department
+Transparency Hub. Our group investigates four different research
+questions to better understand patterns in police activity, crime,
+traffic collisions, and calls for service.
+
+## Motivation
+
+Understanding patterns in public safety data can help identify trends
+and provide useful information to the Berkeley community. Through
+our analysis, we aim to explore relationships between different types
+of police activity and gain a better understanding of public safety
+in Berkeley.
+
+## Data Sources
+
+All datasets were obtained from the
+[Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
+
+The datasets used include:
+
+- Collision Data (Traffic Safety)
+- Arrest Log
+- Calls for Service
+- Use of Force Data
+
+## Research Questions
+
+- Do weekends and nighttime hours have higher rates of collisions,
+arrests, and police calls?
+- add second question
+- add third question
+- add fouth question
+
+
+## Repository Organization
+
+Each research question is organized into a separate folder containing
+its analysis, supporting code, data, and results.
+
+- `weekend_nighttime_analysis/`: Weekend and nighttime analysis
+- `calls_vs_recorded_crimes/`: Calls for service and recorded analysis
+- `calls_and_use_of_force/` : Calls and Use of force analysis
+- missing!!!
+
+## Installation and Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/UCB-stat159-f26/final-project-team-25.git
+cd final-project-team-25
+```
+
+This project uses both Python and R. To create or update
+the shared Conda environment with all required dependencies, run:
+
+```bash
+make env
+```
+
+## Running the Analysis
+
+To reproduce the included analyses and generate the results
+and visualizations, run:
+
+```bash
+make all
+```
+
+Individual analyses can also be executed separately:
+
+```bash
+make alexa
+make ash
+make monste
+MISSING AARYA
+```
+
+Something to note: Ash's analysis automatically downloads its required datasets
+from the Berkeley Police Transparency Hub. Since the source
+is updated regularly, results may vary slightly over time.
+## Testing
+
+Reusable functions are documented and tested to ensure that
+the calculations work as expected.
+
+Python tests for the weekend and nighttime analysis can be run using:
+
+```bash
+cd weekend_nighttime_analysis
+python -m pytest tests/test_time_analysis.py -v
+```
+
+REST IS MISSING
+
+## Reproducibility
+
+Raw data, cleaned data, reusable functions, tests, and generated
+visualizations are stored in the repository to support reproducibility.
+
+## Project Website
+
+[Add GitHub Pages website link once published.]
+
+## Binder
+
+[Add Binder badge and link once configured.]
+
+## License
+
+This project follows the Reproducible Research Standard
+proposed by Victoria Stodden.
+
+- Code: BSD 3-Clause License
+- Text and visualizations: CC BY 4.0
+- Original derived data: CC0 1.0, where applicable
+- Third-party data: Original source licensing conditions
+
+See the our LICENSE file for more details.
