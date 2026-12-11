@@ -46,8 +46,8 @@ arrests, and police calls?
 how often does use of force end in an arrest? (Ash: calls for service and use
 of force)
 - Do police stop fewer people when it rains, and what kinds of stops disappear?
-- How well do types of calls for service match recorded crimes?
-- add fouth question
+- How well do types of calls for service match recorded crimes, and what is the relationship between the two?
+
 
 
 ## Repository Organization
