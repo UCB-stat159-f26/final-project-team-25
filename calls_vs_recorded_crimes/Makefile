@@ -6,8 +6,10 @@ env:
 
 # Clean raw data into data/clean/
 data: data/clean/linked_arrests_calls.csv
-data/clean/linked_arrests_calls.csv: R/01_clean_data.R R/functions.R data/raw/arrests_log.csv data/raw/calls_for_service.csv.gz
+data/clean/linked_arrests_calls.csv: R/01_clean_data.R R/functions.R data/raw/Arrests_Log.csv data/raw/callsforservice_csv.csv
 	Rscript R/01_clean_data.R
+
+
 
 # Build every graph and table into outputs/
 all: data

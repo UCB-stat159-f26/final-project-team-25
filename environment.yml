@@ -4,13 +4,14 @@ channels:
   - conda-forge
 
 dependencies:
-  #Python dependencies
+  # Python dependencies
   - python=3.12
   - pandas
   - numpy
   - matplotlib
   - requests
   - pytest
+  - jupytext
 
   #R dependencies
   - r-base>=4.3
