@@ -79,9 +79,9 @@ Minor: Conservation and Resource Studies
 
 ::: {.g-col-12 .g-col-md-6}
 
-![](team_images/Aarya.jpg){width=220px fig-alt="Aarya Patel"}
+![](team_images/Aarya.jpeg){width=220px fig-alt="Aarya Pradhan"}
 
-### Aarya
+### Aarya Pradhan
 
 Senior Undergraduate @ UC Berkeley
 
