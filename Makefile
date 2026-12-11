@@ -1,4 +1,4 @@
-.PHONY: env all alexa ash monste
+.PHONY: env all alexa ash monste aarya
 
 .DEFAULT_GOAL := all
 
@@ -23,3 +23,6 @@ ash:
 # Calls versus recorded crimes analysis
 monste:
 	conda run -n $(ENV_NAME) make -C calls_vs_recorded_crimes all
+
+#Missing aarya
+#aarya:
