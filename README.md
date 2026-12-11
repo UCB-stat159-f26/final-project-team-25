@@ -64,16 +64,34 @@ git clone https://github.com/UCB-stat159-f26/final-project-team-25.git
 cd final-project-team-25
 ```
 
-This project uses both Python and R for data cleaning,
-analysis, visualization, and testing.
+This project uses both Python and R. To create or update
+the shared Conda environment with all required dependencies, run:
 
-MISSING
+```bash
+make env
+```
 
 ## Running the Analysis
 
-Each research question has its own analysis files and supporting code.
+To reproduce the included analyses and generate the results
+and visualizations, run:
 
-The shared Makefile will automate ....MISSING
+```bash
+make all
+```
+
+Individual analyses can also be executed separately:
+
+```bash
+make alexa
+make ash
+make monste
+MISSING AARYA
+```
+
+Something to note: Ash's analysis automatically downloads its required datasets
+from the Berkeley Police Transparency Hub. Since the source
+is updated regularly, results may vary slightly over time.
 ## Testing
 
 Reusable functions are documented and tested to ensure that
