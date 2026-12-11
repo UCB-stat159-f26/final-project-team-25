@@ -8,7 +8,7 @@ env:
 	conda env update -n $(ENV_NAME) -f environment.yml --prune
 
 # Run all analyses
-all: alexa ash monste
+all: alexa ash monste aarya
 
 # Weekend and nighttime analysis
 alexa:
@@ -24,5 +24,6 @@ ash:
 monste:
 	conda run -n $(ENV_NAME) make -C calls_vs_recorded_crimes all
 
-#Missing aarya
-#aarya:
+# Rain and police stops analysis
+aarya:
+	conda run -n $(ENV_NAME) make -C rain_stops all
