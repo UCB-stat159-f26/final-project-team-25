@@ -230,7 +230,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="data-sources">Data Sources</h2>
 <p><strong>BPD Stop Data</strong>, published in two files, one covering October 2020 through December 2023 and one covering January 2024 onward.</p>
 <p><strong>NOAA daily rainfall</strong> from three Berkeley weather stations, used as supporting data to label each day as rainy or dry.</p>
-<div id="f500e3d2" class="cell">
+<div id="2b680679" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>suppressPackageStartupMessages({</span>
@@ -270,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Each row of the raw stop files is one person, so stops involving several people were collapsed to one row per stop. The two files describe the same fields with slightly different wording, so stop types, call-for-service flags, and results were mapped to shared labels. The newer file has no primary reason for the stop, so the reason was rebuilt from which follow-up questions the officer answered, a rule that reproduces the published reason for every stop in the older file.</p>
 <p>Rain comes from the volunteer gauge BERKELEY 1.1 NE, which reported every day of the study period. Gauges are read around 7 am and NOAA files each reading under that morning, so each stop date was matched to the next morning’s reading. A day counts as rainy when at least 1 mm fell. The cleaning code is in the scripts/cleaning folder and scripts/build_daily.R.</p>
 <p>A second Berkeley gauge agreed closely with the main one.</p>
-<div id="d9c44b58" class="cell">
+<div id="f85e9d03" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>agreement <span class="op">%&gt;%</span></span>
@@ -280,7 +280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="im">as</span>.data.frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="d58ac4c6" class="cell">
+<div id="826613c6" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="op">%&gt;%</span></span>
@@ -299,7 +299,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="rainy-vs.-dry-days" class="level2">
 <h2 class="anchored" data-anchor-id="rainy-vs.-dry-days">Rainy vs.&nbsp;Dry Days</h2>
 <p>Daily stop counts were modeled with Poisson regression, with fixed effects for each calendar month and each day of the week. Storms often last several days, so standard errors were clustered by week. The functions that fit the models are in R/model_helpers.R.</p>
-<div id="29794469" class="cell">
+<div id="d1cf541d" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pct_table(main_effect, <span class="st">"term"</span>, <span class="st">"Rainy day"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -308,7 +308,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Rainy days had about 14.5% fewer stops than comparable dry days.</p>
 <section id="rain-intensity" class="level3">
 <h3 class="anchored" data-anchor-id="rain-intensity">Rain Intensity</h3>
-<div id="76ddf5bd" class="cell">
+<div id="471b19b0" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pct_table(intensity, <span class="st">"intensity"</span>, <span class="st">"Rain compared with dry days"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -324,7 +324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="timing-check" class="level3">
 <h3 class="anchored" data-anchor-id="timing-check">Timing Check</h3>
-<div id="b1f2b732" class="cell">
+<div id="59a2da41" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pct_table(timing, <span class="st">"window"</span>, <span class="st">"When the rain fell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -342,7 +342,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="which-stops-disappear" class="level2">
 <h2 class="anchored" data-anchor-id="which-stops-disappear">Which Stops Disappear</h2>
 <p>The same model was fit separately to each kind of stop.</p>
-<div id="9b00b3f2" class="cell">
+<div id="769385d6" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>by_category <span class="op">%&gt;%</span></span>
@@ -359,7 +359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Nearly all of the missing stops are traffic stops. Vehicle stops fall about 21% while pedestrian stops barely change, and traffic violation stops fall about 23% while stops for a suspected crime hold steady. Stops ending in a citation fall about 29%, while stops ending in an arrest do not change.</p>
 <p>To test whether these gaps are real, pairs of stop types were modeled together, with every term interacted with the stop type.</p>
-<div id="d886f8cc" class="cell">
+<div id="1bb68e9f" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>differences <span class="op">%&gt;%</span></span>
@@ -371,7 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="robustness-checks" class="level2">
 <h2 class="anchored" data-anchor-id="robustness-checks">Robustness Checks</h2>
-<div id="282e5d42" class="cell">
+<div id="df265d68" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pct_table(robustness, <span class="st">"check"</span>, <span class="st">"Check"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

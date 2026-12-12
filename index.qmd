@@ -104,10 +104,11 @@ Majors: Statistics and Cognitive Science
 
 ## Reproduce Our Research
 
-Our project includes reusable functions, documented code, 
-tests, and a shared computational environment to support 
+Our project includes reusable functions, documented code,
+tests, and a shared computational environment to support
 reproducibility.
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-25/main)
 
 [GitHub Repository](https://github.com/UCB-stat159-f26/final-project-team-25)
+
