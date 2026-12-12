@@ -124,8 +124,6 @@ cd rain_stops
 make test
 ```
 
-REST IS MISSING
-
 ## Reproducibility
 
 Raw data, cleaned data, reusable functions, tests, and generated
@@ -133,11 +131,12 @@ visualizations are stored in the repository to support reproducibility.
 
 ## Project Website
 
-[Add GitHub Pages website link once published.]
+- [Project Website](https://ucb-stat159-f26.github.io/final-project-team-25/)
+- [GitHub Repository](https://github.com/UCB-stat159-f26/final-project-team-25)
 
 ## Binder
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-25/main)
 
-[Add Binder badge and link once configured.]
 
 ## License
 
