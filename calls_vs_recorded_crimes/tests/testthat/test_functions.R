@@ -1,5 +1,5 @@
 library(testthat)
-source("R/functions.R")
+source("../../R/functions.R")
 
 test_that("clean_arrests drops identifiers and parses times", {
   raw <- data.frame(Statute = "211", Statute_Description = "ROBBERY", Date_and_Time = "2026/11/15 22:13:00+00",

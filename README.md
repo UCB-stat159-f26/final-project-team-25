@@ -123,6 +123,12 @@ R tests for the rain and police stops analysis can be run using:
 cd rain_stops
 make test
 ```
+R tests for the calls for service and recorded crimes analysis can be run using:
+
+```bash
+cd calls_vs_recorded_crimes
+make test
+```
 
 ## Reproducibility
 
