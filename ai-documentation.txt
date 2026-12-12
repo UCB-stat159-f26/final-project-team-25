@@ -1,0 +1,11 @@
+AI Usage Documentation
+STAT 159/259 – Fall 2026
+Final Project – Team 25
+
+
+AI Tool Used: ChatGPT & Claude
+
+We used ChatGPT to help understand Victoria Stodden's Reproducible Research Standard and determine appropriate licenses for our project's code, written content, figures, and data. ChatGPT also assisted us in drafting and organizing the LICENSE file for our GitHub repository.
+
+
+
